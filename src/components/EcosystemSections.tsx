@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
   ArrowRight,
   Building2,
@@ -216,13 +217,12 @@ export const EcosystemSections: React.FC = () => {
                 The interactive 7-step seller wizard launches in Phase 2.
               </p>
             </div>
-            <button
-              type="button"
-              onClick={() => notify('7-step Sell Your Vehicle workflow opens in Phase 2.', 'info')}
+            <Link
+              to="/sell"
               className="shrink-0 rounded-full bg-[#D4AF37] px-7 py-3.5 text-sm font-bold text-[#032B22] shadow-lg transition hover:bg-[#F5C451]"
             >
               Start Selling Now
-            </button>
+            </Link>
           </div>
         </div>
       </section>

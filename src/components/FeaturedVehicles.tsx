@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
   BadgeCheck,
@@ -12,7 +13,7 @@ import {
   Settings2,
   ShieldCheck,
 } from 'lucide-react';
-import { FEATURED_VEHICLES, formatETB } from '../data/mockData';
+import { formatETB } from '../data/mockData';
 import { VehicleCategory } from '../types';
 import { useApp } from '../context/AppContext';
 
@@ -31,11 +32,11 @@ export const FeaturedVehicles: React.FC = () => {
   const {
     lang,
     t,
+    vehicles,
     favorites,
     toggleFavorite,
     compareIds,
     toggleCompare,
-    setActiveVehicle,
     searchFilters,
     setSearchFilters,
   } = useApp();
@@ -43,7 +44,7 @@ export const FeaturedVehicles: React.FC = () => {
   const [selectedCategory, setSelectedCategory] = useState<VehicleCategory>('All');
 
   const filteredVehicles = useMemo(() => {
-    return FEATURED_VEHICLES.filter((v) => {
+    return vehicles.filter((v) => {
       const catMatch = selectedCategory === 'All' || v.category.includes(selectedCategory);
       const brandMatch = searchFilters.brand === 'All Brands' || v.brand === searchFilters.brand;
       const fuelMatch = searchFilters.fuelType === 'All Fuel' || v.fuelType === searchFilters.fuelType;
@@ -59,7 +60,7 @@ export const FeaturedVehicles: React.FC = () => {
         v.fuelType.toLowerCase().includes(q);
       return catMatch && brandMatch && fuelMatch && locMatch && queryMatch;
     });
-  }, [selectedCategory, searchFilters]);
+  }, [vehicles, selectedCategory, searchFilters]);
 
   return (
     <section
@@ -126,6 +127,7 @@ export const FeaturedVehicles: React.FC = () => {
                   brand: 'All Brands',
                   location: 'All Locations',
                   fuelType: 'All Fuel',
+                  transmission: 'All',
                   maxPrice: null,
                   category: 'All',
                 });
@@ -257,14 +259,13 @@ export const FeaturedVehicles: React.FC = () => {
                           {formatETB(vehicle.priceETB, lang)}
                         </p>
                       </div>
-                      <button
-                        type="button"
-                        onClick={() => setActiveVehicle(vehicle)}
+                      <Link
+                        to={`/vehicle/${vehicle.id}`}
                         className="inline-flex items-center gap-1.5 rounded-xl bg-[#032B22] px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-[#065F46] dark:bg-[#D4AF37] dark:text-[#032B22] dark:hover:bg-[#F5C451]"
                       >
                         <Eye className="h-3.5 w-3.5" />
                         Details
-                      </button>
+                      </Link>
                     </div>
                   </div>
                 </motion.article>

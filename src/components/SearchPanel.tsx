@@ -1,15 +1,17 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Calendar, Car, CheckCircle2, MapPin, Search, ShieldCheck, Tag, Truck } from 'lucide-react';
-import { BRANDS, ETHIOPIAN_LOCATIONS, SAMPLE_SHIPMENTS } from '../data/mockData';
+import { BRANDS, ETHIOPIAN_LOCATIONS } from '../data/mockData';
 import { useApp } from '../context/AppContext';
 
 type SearchTab = 'buy' | 'sell' | 'test-drive' | 'track';
 
 export const SearchPanel: React.FC = () => {
-  const { t, searchFilters, setSearchFilters, notify } = useApp();
+  const navigate = useNavigate();
+  const { t, shipments, createTestDrive, searchFilters, setSearchFilters, notify } = useApp();
   const [activeTab, setActiveTab] = useState<SearchTab>('buy');
-  const [trackingInput, setTrackingInput] = useState('ANX-DEL-2026-4812');
-  const [trackedResult, setTrackedResult] = useState(SAMPLE_SHIPMENTS[0]);
+  const [trackingInput, setTrackingInput] = useState(shipments[0]?.trackingId ?? 'ANX-DEL-2026-4812');
+  const [trackedResult, setTrackedResult] = useState(shipments[0]);
   const [testDriveModel, setTestDriveModel] = useState('Toyota Land Cruiser 300 VX');
   const [testDriveDate, setTestDriveDate] = useState('2026-12-30');
   const [sellMake, setSellMake] = useState('');
@@ -24,21 +26,20 @@ export const SearchPanel: React.FC = () => {
 
   const handleBuySearch = (e: React.FormEvent) => {
     e.preventDefault();
-    const target = document.getElementById('featured');
-    if (target) target.scrollIntoView({ behavior: 'smooth' });
-    notify('Updated featured vehicle results based on your filters', 'success');
+    navigate('/marketplace');
+    notify('Showing live filtered marketplace results', 'success');
   };
 
   const handleTrackLookup = (e: React.FormEvent) => {
     e.preventDefault();
-    const found = SAMPLE_SHIPMENTS.find(
+    const found = shipments.find(
       (s) => s.trackingId.toLowerCase() === trackingInput.trim().toLowerCase()
     );
     if (found) {
       setTrackedResult(found);
-      notify(`Found demo shipment ${found.trackingId}`, 'info');
+      notify(`Found live shipment ${found.trackingId}`, 'info');
     } else {
-      notify('No matching demo ID. Try ANX-DEL-2026-4812 or ANX-DEL-2026-4903.', 'warning');
+      notify('No matching ID. Check /delivery for all active tracking IDs.', 'warning');
     }
   };
 
@@ -176,6 +177,7 @@ export const SearchPanel: React.FC = () => {
                       brand: 'All Brands',
                       location: 'All Locations',
                       fuelType: 'All Fuel',
+                      transmission: 'All',
                       maxPrice: null,
                       category: 'All',
                     })
@@ -194,8 +196,8 @@ export const SearchPanel: React.FC = () => {
           <form
             onSubmit={(e) => {
               e.preventDefault();
-              notify(`Draft valuation started for ${sellYear} ${sellMake || 'your vehicle'} (Phase 2 full 7-step form).`, 'success');
-              document.getElementById('sell-cta')?.scrollIntoView({ behavior: 'smooth' });
+              notify(`Opening 7-step listing wizard for ${sellYear} ${sellMake || 'your vehicle'}`, 'success');
+              navigate('/sell');
             }}
             className="grid grid-cols-1 gap-3 md:grid-cols-12"
           >
@@ -236,7 +238,14 @@ export const SearchPanel: React.FC = () => {
           <form
             onSubmit={(e) => {
               e.preventDefault();
-              notify(`Test drive requested for ${testDriveModel} on ${testDriveDate} (Demo confirmation).`, 'success');
+              createTestDrive({
+                vehicleName: testDriveModel,
+                preferredDate: testDriveDate,
+                showroom: 'Bole Showroom · Addis Ababa',
+                customerName: 'Quick Booking Customer',
+                phone: '+251 ',
+              });
+              navigate('/dashboard');
             }}
             className="grid grid-cols-1 gap-3 md:grid-cols-12"
           >

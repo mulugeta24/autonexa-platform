@@ -1,9 +1,11 @@
 import React, { useEffect, useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import {
   Bell,
   ChevronDown,
   Globe,
   Heart,
+  LayoutDashboard,
   Menu,
   Moon,
   Scale,
@@ -32,13 +34,19 @@ export const Navbar: React.FC = () => {
     compareIds,
     setCompareDrawerOpen,
     setAuthModalMode,
-    notify,
+    user,
+    logout,
+    notifications,
+    markAllNotificationsRead,
   } = useApp();
 
+  const location = useLocation();
+  const isHome = location.pathname === '/';
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
   const [notifOpen, setNotifOpen] = useState(false);
+  const unreadCount = notifications.filter((n) => !n.read).length;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 36);
@@ -47,53 +55,57 @@ export const Navbar: React.FC = () => {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  const solidNav = scrolled || !isHome;
+
   const navLinks = [
-    { label: t('navHome'), href: '#hero' },
-    { label: t('navBuy'), href: '#featured' },
-    { label: t('navSell'), href: '#sell-cta' },
-    { label: t('navDealerships'), href: '#brands' },
-    { label: t('navDelivery'), href: '#logistics' },
-    { label: t('navFleet'), href: '#fleet' },
-    { label: t('navAbout'), href: '#why-autonexa' },
+    { label: t('navHome'), to: '/' },
+    { label: t('navBuy'), to: '/marketplace' },
+    { label: t('navSell'), to: '/sell' },
+    { label: t('navDelivery'), to: '/delivery' },
+    { label: 'Dashboard', to: '/dashboard' },
   ];
 
   const megaServices = [
-    { icon: Car, title: t('svcMarketplace'), desc: 'Browse verified inventory', href: '#featured' },
-    { icon: BadgeDollarSign, title: t('svcSell'), desc: '7-step verified listing flow', href: '#sell-cta' },
-    { icon: Truck, title: t('svcDelivery'), desc: 'Nationwide enclosed transport', href: '#logistics' },
-    { icon: ShieldCheck, title: t('svcInspection'), desc: '150-point certification', href: '#services' },
-    { icon: Building2, title: t('svcDealers'), desc: 'Verified showroom network', href: '#brands' },
-    { icon: Layers, title: t('svcFleet'), desc: 'Corporate & NGO fleets', href: '#fleet' },
+    { icon: Car, title: t('svcMarketplace'), desc: 'Browse live verified inventory', to: '/marketplace' },
+    { icon: BadgeDollarSign, title: t('svcSell'), desc: '7-step live listing wizard', to: '/sell' },
+    { icon: Truck, title: t('svcDelivery'), desc: 'Live dispatch & tracking', to: '/delivery' },
+    { icon: ShieldCheck, title: t('svcInspection'), desc: '150-point certification', to: '/marketplace' },
+    { icon: Building2, title: t('svcDealers'), desc: 'Dealer workspace & approvals', to: '/dashboard' },
+    { icon: Layers, title: t('svcFleet'), desc: 'Corporate & Admin portal', to: '/dashboard' },
   ];
 
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? 'bg-white/92 dark:bg-[#051410]/92 backdrop-blur-xl shadow-[0_8px_32px_rgba(3,43,34,0.08)] border-b border-[#032B22]/8 dark:border-[#D4AF37]/15'
+        solidNav
+          ? 'bg-white/94 dark:bg-[#051410]/94 backdrop-blur-xl shadow-[0_8px_32px_rgba(3,43,34,0.08)] border-b border-[#032B22]/8 dark:border-[#D4AF37]/15'
           : 'bg-gradient-to-b from-[#032B22]/85 via-[#032B22]/40 to-transparent'
       }`}
     >
       <div className="mx-auto flex h-20 max-w-[1440px] items-center justify-between px-4 sm:px-6 lg:px-10">
         {/* Left: Logo */}
-        <a href="#hero" className="shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] rounded-xl">
-          <Logo inverted={!scrolled || darkMode} />
-        </a>
+        <Link to="/" className="shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] rounded-xl">
+          <Logo inverted={!solidNav || darkMode} />
+        </Link>
 
         {/* Center: Primary Navigation */}
         <nav className="hidden xl:flex items-center gap-1" aria-label="Primary navigation">
-          {navLinks.slice(0, 4).map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
+          {navLinks.slice(0, 3).map((link) => (
+            <Link
+              key={link.to}
+              to={link.to}
               className={`rounded-lg px-3 py-2 text-[13px] font-medium transition-colors ${
-                scrolled
+                location.pathname === link.to
+                  ? solidNav
+                    ? 'bg-[#065F46]/10 text-[#065F46] dark:text-[#F5C451]'
+                    : 'bg-white/15 text-[#F5C451]'
+                  : solidNav
                   ? 'text-[#101614]/80 hover:text-[#065F46] hover:bg-[#065F46]/6 dark:text-white/80 dark:hover:text-[#F5C451] dark:hover:bg-white/5'
                   : 'text-white/88 hover:text-[#F5C451] hover:bg-white/10'
               }`}
             >
               {link.label}
-            </a>
+            </Link>
           ))}
 
           {/* Services Mega Menu Trigger */}
@@ -107,7 +119,7 @@ export const Navbar: React.FC = () => {
               onClick={() => setServicesOpen((prev) => !prev)}
               aria-expanded={servicesOpen}
               className={`inline-flex items-center gap-1 rounded-lg px-3 py-2 text-[13px] font-medium transition-colors ${
-                scrolled
+                solidNav
                   ? 'text-[#101614]/80 hover:text-[#065F46] hover:bg-[#065F46]/6 dark:text-white/80 dark:hover:text-[#F5C451] dark:hover:bg-white/5'
                   : 'text-white/88 hover:text-[#F5C451] hover:bg-white/10'
               }`}
@@ -129,21 +141,21 @@ export const Navbar: React.FC = () => {
                     <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#065F46] dark:text-[#D4AF37]">
                       AutoNexa Mobility Ecosystem
                     </span>
-                    <a
-                      href="#services"
+                    <Link
+                      to="/marketplace"
                       onClick={() => setServicesOpen(false)}
                       className="text-xs font-medium text-[#64748B] hover:text-[#065F46] dark:text-white/60"
                     >
-                      View all 10 services →
-                    </a>
+                      Open Marketplace →
+                    </Link>
                   </div>
                   <div className="grid grid-cols-2 gap-2">
                     {megaServices.map((item) => {
                       const Icon = item.icon;
                       return (
-                        <a
+                        <Link
                           key={item.title}
-                          href={item.href}
+                          to={item.to}
                           onClick={() => setServicesOpen(false)}
                           className="group flex items-start gap-3 rounded-xl p-2.5 transition-colors hover:bg-[#F1F5F4] dark:hover:bg-white/5"
                         >
@@ -158,7 +170,7 @@ export const Navbar: React.FC = () => {
                               {item.desc}
                             </span>
                           </span>
-                        </a>
+                        </Link>
                       );
                     })}
                   </div>
@@ -167,41 +179,44 @@ export const Navbar: React.FC = () => {
             </AnimatePresence>
           </div>
 
-          {navLinks.slice(4).map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
+          {navLinks.slice(3).map((link) => (
+            <Link
+              key={link.to}
+              to={link.to}
               className={`rounded-lg px-3 py-2 text-[13px] font-medium transition-colors ${
-                scrolled
+                location.pathname === link.to
+                  ? solidNav
+                    ? 'bg-[#065F46]/10 text-[#065F46] dark:text-[#F5C451]'
+                    : 'bg-white/15 text-[#F5C451]'
+                  : solidNav
                   ? 'text-[#101614]/80 hover:text-[#065F46] hover:bg-[#065F46]/6 dark:text-white/80 dark:hover:text-[#F5C451] dark:hover:bg-white/5'
                   : 'text-white/88 hover:text-[#F5C451] hover:bg-white/10'
               }`}
             >
               {link.label}
-            </a>
+            </Link>
           ))}
         </nav>
 
         {/* Right: Utilities & Auth */}
         <div className="flex items-center gap-1.5 sm:gap-2">
-          <a
-            href="#search-panel"
+          <Link
+            to="/marketplace"
             aria-label="Search vehicles"
             className={`hidden sm:flex h-9 w-9 items-center justify-center rounded-full transition-colors ${
-              scrolled
+              solidNav
                 ? 'text-[#101614]/75 hover:bg-[#F1F5F4] dark:text-white/80 dark:hover:bg-white/10'
                 : 'text-white/90 hover:bg-white/15'
             }`}
           >
             <Search className="h-4 w-4" />
-          </a>
+          </Link>
 
-          <button
-            type="button"
-            onClick={() => notify(`${favorites.length} saved vehicle(s) in your Favorites`, 'info')}
+          <Link
+            to="/dashboard"
             aria-label="Favorites"
             className={`relative hidden sm:flex h-9 w-9 items-center justify-center rounded-full transition-colors ${
-              scrolled
+              solidNav
                 ? 'text-[#101614]/75 hover:bg-[#F1F5F4] dark:text-white/80 dark:hover:bg-white/10'
                 : 'text-white/90 hover:bg-white/15'
             }`}
@@ -212,14 +227,14 @@ export const Navbar: React.FC = () => {
                 {favorites.length}
               </span>
             )}
-          </button>
+          </Link>
 
           <button
             type="button"
             onClick={() => setCompareDrawerOpen(true)}
             aria-label="Compare vehicles"
             className={`relative flex h-9 w-9 items-center justify-center rounded-full transition-colors ${
-              scrolled
+              solidNav
                 ? 'text-[#101614]/75 hover:bg-[#F1F5F4] dark:text-white/80 dark:hover:bg-white/10'
                 : 'text-white/90 hover:bg-white/15'
             }`}
@@ -235,16 +250,21 @@ export const Navbar: React.FC = () => {
           <div className="relative hidden md:block">
             <button
               type="button"
-              onClick={() => setNotifOpen((p) => !p)}
+              onClick={() => {
+                setNotifOpen((p) => !p);
+                markAllNotificationsRead();
+              }}
               aria-label="Notifications"
               className={`relative flex h-9 w-9 items-center justify-center rounded-full transition-colors ${
-                scrolled
+                solidNav
                   ? 'text-[#101614]/75 hover:bg-[#F1F5F4] dark:text-white/80 dark:hover:bg-white/10'
                   : 'text-white/90 hover:bg-white/15'
               }`}
             >
               <Bell className="h-4 w-4" />
-              <span className="absolute right-2 top-2 h-1.5 w-1.5 rounded-full bg-[#D4AF37]" />
+              {unreadCount > 0 && (
+                <span className="absolute right-1.5 top-1.5 flex h-2 w-2 rounded-full bg-[#D4AF37]" />
+              )}
             </button>
             <AnimatePresence>
               {notifOpen && (
@@ -252,20 +272,21 @@ export const Navbar: React.FC = () => {
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: 8 }}
-                  className="absolute right-0 top-full mt-2 w-72 rounded-2xl border border-[#032B22]/10 bg-white p-4 shadow-xl dark:border-[#D4AF37]/20 dark:bg-[#071914]"
+                  className="absolute right-0 top-full mt-2 w-80 rounded-2xl border border-[#032B22]/10 bg-white p-4 shadow-xl dark:border-[#D4AF37]/20 dark:bg-[#071914]"
                 >
                   <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-[#065F46] dark:text-[#D4AF37]">
-                    Demo Notifications
+                    Live Activity Feed ({notifications.length})
                   </p>
-                  <div className="space-y-2.5 text-xs">
-                    <div className="rounded-xl bg-[#F1F5F4] p-2.5 dark:bg-white/5">
-                      <p className="font-semibold text-[#101614] dark:text-white">Shipment ANX-DEL-2026-4812</p>
-                      <p className="mt-0.5 text-[#64748B] dark:text-white/60">In Transit toward Hawassa (Sample data).</p>
-                    </div>
-                    <div className="rounded-xl bg-[#F1F5F4] p-2.5 dark:bg-white/5">
-                      <p className="font-semibold text-[#101614] dark:text-white">2025 BYD Han EV Added</p>
-                      <p className="mt-0.5 text-[#64748B] dark:text-white/60">Verified EV listing available in Old Airport.</p>
-                    </div>
+                  <div className="max-h-72 space-y-2 overflow-y-auto text-xs">
+                    {notifications.map((n) => (
+                      <div key={n.id} className="rounded-xl bg-[#F1F5F4] p-2.5 dark:bg-white/5">
+                        <div className="flex items-center justify-between">
+                          <p className="font-semibold text-[#101614] dark:text-white">{n.title}</p>
+                          <span className="text-[10px] text-[#64748B]">{n.time}</span>
+                        </div>
+                        <p className="mt-0.5 text-[#64748B] dark:text-white/60">{n.message}</p>
+                      </div>
+                    ))}
                   </div>
                 </motion.div>
               )}
@@ -277,7 +298,7 @@ export const Navbar: React.FC = () => {
             onClick={toggleDarkMode}
             aria-label="Toggle color theme"
             className={`flex h-9 w-9 items-center justify-center rounded-full transition-colors ${
-              scrolled
+              solidNav
                 ? 'text-[#101614]/75 hover:bg-[#F1F5F4] dark:text-white/80 dark:hover:bg-white/10'
                 : 'text-white/90 hover:bg-white/15'
             }`}
@@ -289,7 +310,7 @@ export const Navbar: React.FC = () => {
             type="button"
             onClick={() => setLang(lang === 'en' ? 'am' : 'en')}
             className={`inline-flex h-9 items-center gap-1.5 rounded-full border px-2.5 text-xs font-semibold transition-colors ${
-              scrolled
+              solidNav
                 ? 'border-[#032B22]/15 text-[#032B22] hover:bg-[#F1F5F4] dark:border-[#D4AF37]/30 dark:text-[#F5C451] dark:hover:bg-white/5'
                 : 'border-white/30 bg-white/10 text-white hover:bg-white/20'
             }`}
@@ -298,32 +319,55 @@ export const Navbar: React.FC = () => {
             <span>{lang === 'en' ? 'አማ' : 'EN'}</span>
           </button>
 
-          <button
-            type="button"
-            onClick={() => setAuthModalMode('signin')}
-            className={`hidden lg:inline-flex h-9 items-center rounded-full px-3.5 text-xs font-semibold transition-colors ${
-              scrolled
-                ? 'text-[#032B22] hover:bg-[#F1F5F4] dark:text-white dark:hover:bg-white/10'
-                : 'text-white hover:bg-white/15'
-            }`}
-          >
-            {t('navSignIn')}
-          </button>
+          {user ? (
+            <div className="hidden sm:flex items-center gap-1.5">
+              <Link
+                to="/dashboard"
+                className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#065F46] px-3.5 text-xs font-semibold text-white hover:bg-[#032B22]"
+              >
+                <LayoutDashboard className="h-3.5 w-3.5 text-[#F5C451]" />
+                {user.name.split(' ')[0]}
+              </Link>
+              <button
+                type="button"
+                onClick={logout}
+                className={`h-9 rounded-full px-2.5 text-[11px] font-semibold ${
+                  solidNav ? 'text-[#DC2626] hover:bg-[#DC2626]/10' : 'text-white/80 hover:text-white'
+                }`}
+              >
+                Exit
+              </button>
+            </div>
+          ) : (
+            <>
+              <button
+                type="button"
+                onClick={() => setAuthModalMode('signin')}
+                className={`hidden lg:inline-flex h-9 items-center rounded-full px-3.5 text-xs font-semibold transition-colors ${
+                  solidNav
+                    ? 'text-[#032B22] hover:bg-[#F1F5F4] dark:text-white dark:hover:bg-white/10'
+                    : 'text-white hover:bg-white/15'
+                }`}
+              >
+                {t('navSignIn')}
+              </button>
 
-          <button
-            type="button"
-            onClick={() => setAuthModalMode('signup')}
-            className="hidden sm:inline-flex h-9 items-center rounded-full bg-[#D4AF37] px-4 text-xs font-bold text-[#032B22] shadow-sm transition-all hover:bg-[#F5C451] hover:shadow-md"
-          >
-            {t('navCreateAccount')}
-          </button>
+              <button
+                type="button"
+                onClick={() => setAuthModalMode('signup')}
+                className="hidden sm:inline-flex h-9 items-center rounded-full bg-[#D4AF37] px-4 text-xs font-bold text-[#032B22] shadow-sm transition-all hover:bg-[#F5C451] hover:shadow-md"
+              >
+                {t('navCreateAccount')}
+              </button>
+            </>
+          )}
 
           <button
             type="button"
             onClick={() => setMobileOpen((p) => !p)}
             aria-label="Toggle menu"
             className={`flex xl:hidden h-9 w-9 items-center justify-center rounded-full transition-colors ${
-              scrolled
+              solidNav
                 ? 'text-[#032B22] hover:bg-[#F1F5F4] dark:text-white dark:hover:bg-white/10'
                 : 'text-white hover:bg-white/15'
             }`}
@@ -344,22 +388,15 @@ export const Navbar: React.FC = () => {
           >
             <div className="space-y-1 px-4 py-5">
               {navLinks.map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
+                <Link
+                  key={link.to}
+                  to={link.to}
                   onClick={() => setMobileOpen(false)}
                   className="block rounded-xl px-4 py-2.5 text-sm font-medium text-white/90 hover:bg-white/10 hover:text-[#F5C451]"
                 >
                   {link.label}
-                </a>
+                </Link>
               ))}
-              <a
-                href="#services"
-                onClick={() => setMobileOpen(false)}
-                className="block rounded-xl px-4 py-2.5 text-sm font-medium text-white/90 hover:bg-white/10 hover:text-[#F5C451]"
-              >
-                {t('navServices')}
-              </a>
               <div className="grid grid-cols-2 gap-2.5 pt-4 border-t border-white/10">
                 <button
                   type="button"

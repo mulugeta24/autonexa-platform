@@ -1,5 +1,7 @@
 export type Language = 'en' | 'am';
 
+export type UserRole = 'customer' | 'dealer' | 'admin';
+
 export type VehicleCategory =
   | 'All'
   | 'SUV'
@@ -37,6 +39,8 @@ export interface Vehicle {
   deliveryAvailable: boolean;
   featured?: boolean;
   isNewListing?: boolean;
+  listingStatus?: 'Approved' | 'Pending Review' | 'Sold';
+  isUserSubmitted?: boolean;
   description: string;
   safetyFeatures: string[];
   interiorFeatures: string[];
@@ -59,22 +63,58 @@ export interface BrandItem {
   highlight: string;
 }
 
+export type DeliveryStatus =
+  | 'Requested'
+  | 'Confirmed'
+  | 'Assigned'
+  | 'Vehicle Collected'
+  | 'In Transit'
+  | 'Arrived'
+  | 'Delivered';
+
 export interface DeliveryShipment {
   trackingId: string;
   vehicle: string;
   origin: string;
   destination: string;
-  status:
-    | 'Requested'
-    | 'Confirmed'
-    | 'Assigned'
-    | 'Vehicle Collected'
-    | 'In Transit'
-    | 'Arrived'
-    | 'Delivered';
+  status: DeliveryStatus;
   eta: string;
   carrier: string;
   driver: string;
   method: 'Enclosed Carrier' | 'Open Flatbed' | 'Dedicated Driver';
   progressPct: number;
+  estimatedCostETB?: number;
+  createdAt?: string;
+}
+
+export interface PurchaseOrder {
+  id: string;
+  vehicleId: string;
+  vehicleName: string;
+  vehicleImage: string;
+  priceETB: number;
+  buyerName: string;
+  phone: string;
+  paymentMethod: 'Chapa (Sandbox)' | 'Telebirr (Sandbox)' | 'CBE Birr (Sandbox)' | 'Bank Transfer';
+  status: 'Pending Review' | 'Confirmed' | 'Cancelled';
+  createdAt: string;
+}
+
+export interface TestDriveBooking {
+  id: string;
+  vehicleId?: string;
+  vehicleName: string;
+  preferredDate: string;
+  showroom: string;
+  customerName: string;
+  phone: string;
+  status: 'Scheduled' | 'Completed' | 'Cancelled';
+  createdAt: string;
+}
+
+export interface UserSession {
+  name: string;
+  email: string;
+  role: UserRole;
+  phone?: string;
 }

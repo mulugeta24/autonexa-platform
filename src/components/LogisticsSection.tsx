@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { CheckCircle2, ClipboardCheck, MapPin, Navigation, Shield, Truck } from 'lucide-react';
-import { formatETB, SAMPLE_SHIPMENTS } from '../data/mockData';
+import { formatETB } from '../data/mockData';
 import { useApp } from '../context/AppContext';
 
 const LIFECYCLE_STEPS = [
@@ -21,10 +22,11 @@ const ROUTES = [
 ];
 
 export const LogisticsSection: React.FC = () => {
-  const { lang, t, notify } = useApp();
+  const navigate = useNavigate();
+  const { lang, t, shipments, createShipment } = useApp();
   const [selectedRoute, setSelectedRoute] = useState(ROUTES[0]);
   const [transportType, setTransportType] = useState<'enclosed' | 'flatbed'>('enclosed');
-  const activeShipment = SAMPLE_SHIPMENTS[0];
+  const activeShipment = shipments[0];
 
   const estimatedCost = transportType === 'enclosed' ? selectedRoute.cost : Math.round(selectedRoute.cost * 0.8);
 
@@ -181,12 +183,17 @@ export const LogisticsSection: React.FC = () => {
 
                 <button
                   type="button"
-                  onClick={() =>
-                    notify(
-                      `Delivery quote drafted for ${selectedRoute.label} (${formatETB(estimatedCost, lang)}) — demo only.`,
-                      'success'
-                    )
-                  }
+                  onClick={() => {
+                    const [origin, destination] = selectedRoute.label.split(' → ');
+                    createShipment({
+                      vehicle: 'Custom Vehicle Transport',
+                      origin,
+                      destination,
+                      method: transportType === 'enclosed' ? 'Enclosed Carrier' : 'Open Flatbed',
+                      estimatedCostETB: estimatedCost,
+                    });
+                    navigate('/delivery');
+                  }}
                   className="w-full rounded-xl bg-[#D4AF37] py-3.5 text-sm font-bold text-[#032B22] transition hover:bg-[#F5C451]"
                 >
                   Request Vehicle Transport Quote

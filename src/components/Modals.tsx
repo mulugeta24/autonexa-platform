@@ -10,7 +10,7 @@ import {
   Trash2,
   X,
 } from 'lucide-react';
-import { FEATURED_VEHICLES, formatETB } from '../data/mockData';
+import { formatETB } from '../data/mockData';
 import { useApp } from '../context/AppContext';
 
 export const Modals: React.FC = () => {
@@ -29,14 +29,19 @@ export const Modals: React.FC = () => {
     setAuthModalMode,
     demoModalOpen,
     setDemoModalOpen,
+    vehicles,
+    login,
     toasts,
     notify,
   } = useApp();
 
   const [downPct, setDownPct] = useState(30);
   const [months, setMonths] = useState(48);
+  const [authName, setAuthName] = useState('');
+  const [authEmail, setAuthEmail] = useState('');
+  const [authRole, setAuthRole] = useState<'customer' | 'dealer' | 'admin'>('customer');
 
-  const comparedVehicles = FEATURED_VEHICLES.filter((v) => compareIds.includes(v.id));
+  const comparedVehicles = vehicles.filter((v) => compareIds.includes(v.id));
 
   const calcMonthly = (price: number) => {
     const principal = price * (1 - downPct / 100);
@@ -365,7 +370,11 @@ export const Modals: React.FC = () => {
               <form
                 onSubmit={(e) => {
                   e.preventDefault();
-                  notify('Authentication backend connects in Phase 3 (Demo mode).', 'info');
+                  login({
+                    name: authName.trim() || authEmail.split('@')[0] || 'AutoNexa User',
+                    email: authEmail.trim() || 'user@autonexa.et',
+                    role: authRole,
+                  });
                   setAuthModalMode(null);
                 }}
                 className="mt-5 space-y-3.5"
@@ -374,6 +383,8 @@ export const Modals: React.FC = () => {
                   <input
                     required
                     type="text"
+                    value={authName}
+                    onChange={(e) => setAuthName(e.target.value)}
                     placeholder="Full Name"
                     className="h-11 w-full rounded-xl border border-[#032B22]/15 bg-[#FAFAF7] px-4 text-sm outline-none focus:border-[#065F46] dark:border-white/15 dark:bg-[#071410] dark:text-white"
                   />
@@ -381,7 +392,9 @@ export const Modals: React.FC = () => {
                 <input
                   required
                   type="email"
-                  placeholder="Email or Ethiopian Phone (+251...)"
+                  value={authEmail}
+                  onChange={(e) => setAuthEmail(e.target.value)}
+                  placeholder="Email address"
                   className="h-11 w-full rounded-xl border border-[#032B22]/15 bg-[#FAFAF7] px-4 text-sm outline-none focus:border-[#065F46] dark:border-white/15 dark:bg-[#071410] dark:text-white"
                 />
                 <input
@@ -390,6 +403,15 @@ export const Modals: React.FC = () => {
                   placeholder="Password"
                   className="h-11 w-full rounded-xl border border-[#032B22]/15 bg-[#FAFAF7] px-4 text-sm outline-none focus:border-[#065F46] dark:border-white/15 dark:bg-[#071410] dark:text-white"
                 />
+                <select
+                  value={authRole}
+                  onChange={(e) => setAuthRole(e.target.value as 'customer' | 'dealer' | 'admin')}
+                  className="h-11 w-full rounded-xl border border-[#032B22]/15 bg-[#FAFAF7] px-3 text-sm outline-none dark:border-white/15 dark:bg-[#071410] dark:text-white"
+                >
+                  <option value="customer">Customer Account</option>
+                  <option value="dealer">Verified Dealer Account</option>
+                  <option value="admin">Enterprise Admin Account</option>
+                </select>
                 <button
                   type="submit"
                   className="h-11 w-full rounded-xl bg-[#032B22] text-sm font-semibold text-[#F5C451] hover:bg-[#065F46] hover:text-white"

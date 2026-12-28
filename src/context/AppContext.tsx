@@ -1,6 +1,26 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
-import { Language, Vehicle } from '../types';
+import {
+  DeliveryShipment,
+  DeliveryStatus,
+  Language,
+  PurchaseOrder,
+  TestDriveBooking,
+  UserRole,
+  UserSession,
+  Vehicle,
+} from '../types';
 import { TRANSLATIONS } from '../i18n/translations';
+import { FEATURED_VEHICLES, SAMPLE_SHIPMENTS } from '../data/mockData';
+
+export const DELIVERY_LIFECYCLE: DeliveryStatus[] = [
+  'Requested',
+  'Confirmed',
+  'Assigned',
+  'Vehicle Collected',
+  'In Transit',
+  'Arrived',
+  'Delivered',
+];
 
 interface ToastItem {
   id: string;
@@ -13,8 +33,17 @@ interface SearchFilters {
   brand: string;
   location: string;
   fuelType: string;
+  transmission: string;
   maxPrice: number | null;
   category: string;
+}
+
+interface NotificationItem {
+  id: string;
+  title: string;
+  message: string;
+  time: string;
+  read: boolean;
 }
 
 interface AppContextValue {
@@ -23,11 +52,47 @@ interface AppContextValue {
   t: (key: string) => string;
   darkMode: boolean;
   toggleDarkMode: () => void;
+
+  // Dynamic User Session
+  user: UserSession | null;
+  login: (session: UserSession) => void;
+  logout: () => void;
+  switchRole: (role: UserRole) => void;
+
+  // Dynamic Inventory
+  vehicles: Vehicle[];
+  addVehicle: (vehicle: Vehicle) => void;
+  updateVehicleStatus: (id: string, status: Vehicle['listingStatus']) => void;
+  deleteVehicle: (id: string) => void;
+
+  // Favorites & Compare
   favorites: string[];
   toggleFavorite: (vehicleId: string, name?: string) => void;
   compareIds: string[];
   toggleCompare: (vehicleId: string, name?: string) => void;
   clearCompare: () => void;
+
+  // Dynamic Orders & Bookings
+  orders: PurchaseOrder[];
+  createOrder: (order: Omit<PurchaseOrder, 'id' | 'createdAt' | 'status'>) => PurchaseOrder;
+  updateOrderStatus: (id: string, status: PurchaseOrder['status']) => void;
+
+  testDrives: TestDriveBooking[];
+  createTestDrive: (booking: Omit<TestDriveBooking, 'id' | 'createdAt' | 'status'>) => TestDriveBooking;
+  updateTestDriveStatus: (id: string, status: TestDriveBooking['status']) => void;
+
+  // Dynamic Logistics Shipments
+  shipments: DeliveryShipment[];
+  createShipment: (
+    data: Pick<DeliveryShipment, 'vehicle' | 'origin' | 'destination' | 'method' | 'estimatedCostETB'>
+  ) => DeliveryShipment;
+  advanceShipmentStatus: (trackingId: string) => void;
+
+  // Notifications
+  notifications: NotificationItem[];
+  markAllNotificationsRead: () => void;
+
+  // UI Modals & Filters
   activeVehicle: Vehicle | null;
   setActiveVehicle: (v: Vehicle | null) => void;
   compareDrawerOpen: boolean;
@@ -40,28 +105,85 @@ interface AppContextValue {
   setSearchFilters: React.Dispatch<React.SetStateAction<SearchFilters>>;
   toasts: ToastItem[];
   notify: (message: string, type?: ToastItem['type']) => void;
+  resetDemoData: () => void;
 }
+
+const STORAGE_KEYS = {
+  vehicles: 'autonexa_v2_vehicles',
+  shipments: 'autonexa_v2_shipments',
+  orders: 'autonexa_v2_orders',
+  testDrives: 'autonexa_v2_testdrives',
+  favorites: 'autonexa_v2_favorites',
+  user: 'autonexa_v2_user',
+  notifications: 'autonexa_v2_notifications',
+};
+
+function loadFromStorage<T>(key: string, fallback: T): T {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? (JSON.parse(raw) as T) : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+const DEFAULT_NOTIFICATIONS: NotificationItem[] = [
+  {
+    id: 'n-1',
+    title: 'Shipment ANX-DEL-2026-4812',
+    message: 'In Transit toward Hawassa · Central Depot (Demo tracker).',
+    time: 'Just now',
+    read: false,
+  },
+  {
+    id: 'n-2',
+    title: 'Dynamic Mode Active',
+    message: 'All listings, orders, bookings, and deliveries now persist locally.',
+    time: '2 min ago',
+    read: false,
+  },
+];
 
 const AppContext = createContext<AppContextValue | undefined>(undefined);
 
 export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [lang, setLangState] = useState<Language>(() => {
-    const saved = localStorage.getItem('autonexa_lang');
-    return saved === 'am' ? 'am' : 'en';
-  });
+  const [lang, setLangState] = useState<Language>(() =>
+    localStorage.getItem('autonexa_lang') === 'am' ? 'am' : 'en'
+  );
+  const [darkMode, setDarkMode] = useState<boolean>(
+    () => localStorage.getItem('autonexa_theme') === 'dark'
+  );
 
-  const [darkMode, setDarkMode] = useState<boolean>(() => {
-    return localStorage.getItem('autonexa_theme') === 'dark';
-  });
+  const [user, setUser] = useState<UserSession | null>(() =>
+    loadFromStorage<UserSession | null>(STORAGE_KEYS.user, null)
+  );
 
-  const [favorites, setFavorites] = useState<string[]>(() => {
-    try {
-      const saved = localStorage.getItem('autonexa_favorites');
-      return saved ? JSON.parse(saved) : ['veh-lc300'];
-    } catch {
-      return [];
-    }
-  });
+  const [vehicles, setVehicles] = useState<Vehicle[]>(() =>
+    loadFromStorage<Vehicle[]>(
+      STORAGE_KEYS.vehicles,
+      FEATURED_VEHICLES.map((v) => ({ ...v, listingStatus: v.listingStatus ?? 'Approved' }))
+    )
+  );
+
+  const [shipments, setShipments] = useState<DeliveryShipment[]>(() =>
+    loadFromStorage<DeliveryShipment[]>(STORAGE_KEYS.shipments, SAMPLE_SHIPMENTS)
+  );
+
+  const [orders, setOrders] = useState<PurchaseOrder[]>(() =>
+    loadFromStorage<PurchaseOrder[]>(STORAGE_KEYS.orders, [])
+  );
+
+  const [testDrives, setTestDrives] = useState<TestDriveBooking[]>(() =>
+    loadFromStorage<TestDriveBooking[]>(STORAGE_KEYS.testDrives, [])
+  );
+
+  const [favorites, setFavorites] = useState<string[]>(() =>
+    loadFromStorage<string[]>(STORAGE_KEYS.favorites, ['veh-lc300'])
+  );
+
+  const [notifications, setNotifications] = useState<NotificationItem[]>(() =>
+    loadFromStorage<NotificationItem[]>(STORAGE_KEYS.notifications, DEFAULT_NOTIFICATIONS)
+  );
 
   const [compareIds, setCompareIds] = useState<string[]>(['veh-lc300', 'veh-gle450']);
   const [activeVehicle, setActiveVehicle] = useState<Vehicle | null>(null);
@@ -69,11 +191,13 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [authModalMode, setAuthModalMode] = useState<'signin' | 'signup' | null>(null);
   const [demoModalOpen, setDemoModalOpen] = useState(false);
   const [toasts, setToasts] = useState<ToastItem[]>([]);
+
   const [searchFilters, setSearchFilters] = useState<SearchFilters>({
     query: '',
     brand: 'All Brands',
     location: 'All Locations',
     fuelType: 'All Fuel',
+    transmission: 'All',
     maxPrice: null,
     category: 'All',
   });
@@ -84,18 +208,58 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   }, [lang]);
 
   useEffect(() => {
-    if (darkMode) {
-      document.documentElement.classList.add('dark');
-      localStorage.setItem('autonexa_theme', 'dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-      localStorage.setItem('autonexa_theme', 'light');
-    }
+    document.documentElement.classList.toggle('dark', darkMode);
+    localStorage.setItem('autonexa_theme', darkMode ? 'dark' : 'light');
   }, [darkMode]);
 
   useEffect(() => {
-    localStorage.setItem('autonexa_favorites', JSON.stringify(favorites));
+    localStorage.setItem(STORAGE_KEYS.vehicles, JSON.stringify(vehicles));
+  }, [vehicles]);
+
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEYS.shipments, JSON.stringify(shipments));
+  }, [shipments]);
+
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEYS.orders, JSON.stringify(orders));
+  }, [orders]);
+
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEYS.testDrives, JSON.stringify(testDrives));
+  }, [testDrives]);
+
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEYS.favorites, JSON.stringify(favorites));
   }, [favorites]);
+
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEYS.user, JSON.stringify(user));
+  }, [user]);
+
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEYS.notifications, JSON.stringify(notifications));
+  }, [notifications]);
+
+  const notify = (message: string, type: ToastItem['type'] = 'success') => {
+    const id = `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+    setToasts((prev) => [...prev.slice(-3), { id, message, type }]);
+    window.setTimeout(() => {
+      setToasts((prev) => prev.filter((item) => item.id !== id));
+    }, 3600);
+  };
+
+  const pushNotification = (title: string, message: string) => {
+    setNotifications((prev) => [
+      {
+        id: `n-${Date.now()}`,
+        title,
+        message,
+        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+        read: false,
+      },
+      ...prev.slice(0, 14),
+    ]);
+  };
 
   const setLang = (newLang: Language) => {
     setLangState(newLang);
@@ -104,12 +268,46 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const toggleDarkMode = () => setDarkMode((prev) => !prev);
 
-  const notify = (message: string, type: ToastItem['type'] = 'success') => {
-    const id = `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
-    setToasts((prev) => [...prev.slice(-3), { id, message, type }]);
-    window.setTimeout(() => {
-      setToasts((prev) => prev.filter((item) => item.id !== id));
-    }, 3400);
+  const login = (session: UserSession) => {
+    setUser(session);
+    pushNotification('Signed In', `Welcome back, ${session.name} (${session.role.toUpperCase()})`);
+    notify(`Signed in as ${session.name} (${session.role})`, 'success');
+  };
+
+  const logout = () => {
+    setUser(null);
+    notify('Signed out successfully', 'info');
+  };
+
+  const switchRole = (role: UserRole) => {
+    if (!user) {
+      login({
+        name: role === 'admin' ? 'AutoNexa Admin' : role === 'dealer' ? 'Abyssinia Motors' : 'Demo Customer',
+        email: `${role}@autonexa.et`,
+        role,
+      });
+      return;
+    }
+    setUser({ ...user, role });
+    notify(`Switched workspace view to ${role.toUpperCase()}`, 'info');
+  };
+
+  const addVehicle = (vehicle: Vehicle) => {
+    setVehicles((prev) => [vehicle, ...prev]);
+    pushNotification('New Listing Submitted', `${vehicle.name} added (${vehicle.listingStatus ?? 'Pending Review'}).`);
+    notify(`${vehicle.name} is now live in the marketplace!`, 'success');
+  };
+
+  const updateVehicleStatus = (id: string, status: Vehicle['listingStatus']) => {
+    setVehicles((prev) => prev.map((v) => (v.id === id ? { ...v, listingStatus: status } : v)));
+    notify(`Listing status updated to ${status}`, 'success');
+  };
+
+  const deleteVehicle = (id: string) => {
+    setVehicles((prev) => prev.filter((v) => v.id !== id));
+    setFavorites((prev) => prev.filter((fid) => fid !== id));
+    setCompareIds((prev) => prev.filter((cid) => cid !== id));
+    notify('Vehicle listing removed', 'info');
   };
 
   const toggleFavorite = (vehicleId: string, name?: string) => {
@@ -117,9 +315,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       const exists = prev.includes(vehicleId);
       const next = exists ? prev.filter((id) => id !== vehicleId) : [...prev, vehicleId];
       notify(
-        exists
-          ? `Removed ${name ?? 'vehicle'} from saved list`
-          : `Saved ${name ?? 'vehicle'} to Favorites`,
+        exists ? `Removed ${name ?? 'vehicle'} from saved list` : `Saved ${name ?? 'vehicle'} to Favorites`,
         exists ? 'info' : 'success'
       );
       return next;
@@ -143,6 +339,106 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const clearCompare = () => setCompareIds([]);
 
+  const createOrder = (order: Omit<PurchaseOrder, 'id' | 'createdAt' | 'status'>): PurchaseOrder => {
+    const newOrder: PurchaseOrder = {
+      ...order,
+      id: `ANX-ORD-${Math.floor(1000 + Math.random() * 9000)}`,
+      status: 'Pending Review',
+      createdAt: new Date().toLocaleString(),
+    };
+    setOrders((prev) => [newOrder, ...prev]);
+    pushNotification('Purchase Request Created', `${newOrder.id} for ${newOrder.vehicleName}`);
+    notify(`Purchase request ${newOrder.id} submitted!`, 'success');
+    return newOrder;
+  };
+
+  const updateOrderStatus = (id: string, status: PurchaseOrder['status']) => {
+    setOrders((prev) => prev.map((o) => (o.id === id ? { ...o, status } : o)));
+    notify(`Order ${id} marked as ${status}`, 'info');
+  };
+
+  const createTestDrive = (
+    booking: Omit<TestDriveBooking, 'id' | 'createdAt' | 'status'>
+  ): TestDriveBooking => {
+    const newBooking: TestDriveBooking = {
+      ...booking,
+      id: `ANX-TD-${Math.floor(1000 + Math.random() * 9000)}`,
+      status: 'Scheduled',
+      createdAt: new Date().toLocaleString(),
+    };
+    setTestDrives((prev) => [newBooking, ...prev]);
+    pushNotification('Test Drive Scheduled', `${newBooking.vehicleName} on ${newBooking.preferredDate}`);
+    notify(`Test drive ${newBooking.id} scheduled!`, 'success');
+    return newBooking;
+  };
+
+  const updateTestDriveStatus = (id: string, status: TestDriveBooking['status']) => {
+    setTestDrives((prev) => prev.map((td) => (td.id === id ? { ...td, status } : td)));
+    notify(`Test drive ${id} updated to ${status}`, 'info');
+  };
+
+  const createShipment = (
+    data: Pick<DeliveryShipment, 'vehicle' | 'origin' | 'destination' | 'method' | 'estimatedCostETB'>
+  ): DeliveryShipment => {
+    const trackingId = `ANX-DEL-2026-${Math.floor(5000 + Math.random() * 4999)}`;
+    const newShipment: DeliveryShipment = {
+      trackingId,
+      vehicle: data.vehicle,
+      origin: data.origin,
+      destination: data.destination,
+      method: data.method,
+      estimatedCostETB: data.estimatedCostETB,
+      status: 'Requested',
+      eta: 'Pending carrier confirmation (Demo)',
+      carrier: 'Awaiting AutoNexa Dispatch Assignment',
+      driver: 'To be assigned',
+      progressPct: 14,
+      createdAt: new Date().toLocaleString(),
+    };
+    setShipments((prev) => [newShipment, ...prev]);
+    pushNotification('Delivery Requested', `${trackingId}: ${data.origin} → ${data.destination}`);
+    notify(`Delivery created! Tracking ID: ${trackingId}`, 'success');
+    return newShipment;
+  };
+
+  const advanceShipmentStatus = (trackingId: string) => {
+    setShipments((prev) =>
+      prev.map((s) => {
+        if (s.trackingId !== trackingId) return s;
+        const idx = DELIVERY_LIFECYCLE.indexOf(s.status);
+        if (idx >= DELIVERY_LIFECYCLE.length - 1) return s;
+        const nextStatus = DELIVERY_LIFECYCLE[idx + 1];
+        const nextPct = Math.round(((idx + 2) / DELIVERY_LIFECYCLE.length) * 100);
+        pushNotification('Delivery Status Updated', `${trackingId} moved to ${nextStatus}`);
+        notify(`${trackingId} → ${nextStatus}`, 'success');
+        return {
+          ...s,
+          status: nextStatus,
+          progressPct: nextPct,
+          carrier: idx === 0 ? 'AutoNexa Enclosed Express #07' : s.carrier,
+          driver: idx === 1 ? 'Abebe Kebede (Assigned Demo)' : s.driver,
+          eta: nextStatus === 'Delivered' ? 'Delivered (Demo Record)' : s.eta,
+        };
+      })
+    );
+  };
+
+  const markAllNotificationsRead = () => {
+    setNotifications((prev) => prev.map((n) => ({ ...n, read: true })));
+  };
+
+  const resetDemoData = () => {
+    Object.values(STORAGE_KEYS).forEach((k) => localStorage.removeItem(k));
+    setVehicles(FEATURED_VEHICLES.map((v) => ({ ...v, listingStatus: 'Approved' })));
+    setShipments(SAMPLE_SHIPMENTS);
+    setOrders([]);
+    setTestDrives([]);
+    setFavorites(['veh-lc300']);
+    setUser(null);
+    setNotifications(DEFAULT_NOTIFICATIONS);
+    notify('Demo data reset to defaults.', 'info');
+  };
+
   const t = (key: string) => TRANSLATIONS[lang][key] ?? TRANSLATIONS.en[key] ?? key;
 
   return (
@@ -153,11 +449,30 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         t,
         darkMode,
         toggleDarkMode,
+        user,
+        login,
+        logout,
+        switchRole,
+        vehicles,
+        addVehicle,
+        updateVehicleStatus,
+        deleteVehicle,
         favorites,
         toggleFavorite,
         compareIds,
         toggleCompare,
         clearCompare,
+        orders,
+        createOrder,
+        updateOrderStatus,
+        testDrives,
+        createTestDrive,
+        updateTestDriveStatus,
+        shipments,
+        createShipment,
+        advanceShipmentStatus,
+        notifications,
+        markAllNotificationsRead,
         activeVehicle,
         setActiveVehicle,
         compareDrawerOpen,
@@ -170,6 +485,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         setSearchFilters,
         toasts,
         notify,
+        resetDemoData,
       }}
     >
       {children}

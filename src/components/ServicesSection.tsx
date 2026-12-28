@@ -1,4 +1,5 @@
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
   ArrowUpRight,
@@ -30,7 +31,8 @@ const ICON_MAP: Record<string, React.ElementType> = {
 };
 
 export const ServicesSection: React.FC = () => {
-  const { t, notify } = useApp();
+  const navigate = useNavigate();
+  const { t } = useApp();
 
   return (
     <section id="services" className="relative py-24 sm:py-28">
@@ -60,18 +62,14 @@ export const ServicesSection: React.FC = () => {
           {AUTOMOTIVE_SERVICES.map((svc, idx) => {
             const Icon = ICON_MAP[svc.icon] ?? Car;
             const handleClick = () => {
-              if (svc.id === 'marketplace') {
-                document.getElementById('featured')?.scrollIntoView({ behavior: 'smooth' });
+              if (svc.id === 'marketplace' || svc.id === 'inspection' || svc.id === 'parts' || svc.id === 'maintenance' || svc.id === 'financing' || svc.id === 'insurance') {
+                navigate('/marketplace');
               } else if (svc.id === 'delivery') {
-                document.getElementById('logistics')?.scrollIntoView({ behavior: 'smooth' });
-              } else if (svc.id === 'dealers') {
-                document.getElementById('brands')?.scrollIntoView({ behavior: 'smooth' });
-              } else if (svc.id === 'fleet') {
-                document.getElementById('fleet')?.scrollIntoView({ behavior: 'smooth' });
+                navigate('/delivery');
               } else if (svc.id === 'sell') {
-                document.getElementById('sell-cta')?.scrollIntoView({ behavior: 'smooth' });
+                navigate('/sell');
               } else {
-                notify(`${t(svc.titleKey)} dedicated module is scheduled in Phase 2–4.`, 'info');
+                navigate('/dashboard');
               }
             };
 
