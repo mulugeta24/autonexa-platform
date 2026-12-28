@@ -61,7 +61,7 @@ export const Navbar: React.FC = () => {
     { label: t('navHome'), to: '/' },
     { label: t('navBuy'), to: '/marketplace' },
     { label: t('navSell'), to: '/sell' },
-    { label: t('navDelivery'), to: '/delivery' },
+    { label: 'Delivery', to: '/delivery' },
     { label: 'Dashboard', to: '/dashboard' },
   ];
 
@@ -89,12 +89,12 @@ export const Navbar: React.FC = () => {
         </Link>
 
         {/* Center: Primary Navigation */}
-        <nav className="hidden xl:flex items-center gap-1" aria-label="Primary navigation">
+        <nav className="hidden xl:flex items-center gap-0.5" aria-label="Primary navigation">
           {navLinks.slice(0, 3).map((link) => (
             <Link
               key={link.to}
               to={link.to}
-              className={`rounded-lg px-3 py-2 text-[13px] font-medium transition-colors ${
+              className={`whitespace-nowrap rounded-lg px-2.5 py-2 text-[12.5px] font-medium transition-colors ${
                 location.pathname === link.to
                   ? solidNav
                     ? 'bg-[#065F46]/10 text-[#065F46] dark:text-[#F5C451]'
@@ -183,7 +183,7 @@ export const Navbar: React.FC = () => {
             <Link
               key={link.to}
               to={link.to}
-              className={`rounded-lg px-3 py-2 text-[13px] font-medium transition-colors ${
+              className={`whitespace-nowrap rounded-lg px-2.5 py-2 text-[12.5px] font-medium transition-colors ${
                 location.pathname === link.to
                   ? solidNav
                     ? 'bg-[#065F46]/10 text-[#065F46] dark:text-[#F5C451]'

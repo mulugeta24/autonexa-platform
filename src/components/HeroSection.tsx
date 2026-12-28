@@ -34,7 +34,7 @@ export const HeroSection: React.FC = () => {
     <section
       id="hero"
       ref={heroRef}
-      className="relative min-h-[94vh] w-full overflow-hidden bg-[#032B22] pt-20 pb-36 sm:pb-44"
+      className="relative min-h-[94vh] w-full overflow-hidden bg-[#032B22] pt-28 pb-36 sm:pt-32 sm:pb-44"
     >
       {/* Cinematic Parallax Background Carousel */}
       <motion.div
@@ -66,8 +66,8 @@ export const HeroSection: React.FC = () => {
       <div className="pointer-events-none absolute -left-24 top-1/3 h-80 w-80 rounded-full bg-[#D4AF37]/10 blur-3xl" />
 
       {/* Main Hero Content */}
-      <div className="relative z-10 mx-auto flex min-h-[calc(94vh-14.5rem)] max-w-[1440px] flex-col justify-center px-4 sm:px-6 lg:px-10">
-        <div className="max-w-2xl">
+      <div className="relative z-10 mx-auto flex min-h-[calc(94vh-16rem)] max-w-[1440px] flex-col justify-center px-4 sm:px-6 lg:px-10">
+        <div className="max-w-3xl xl:max-w-4xl">
           {/* Introductory Label with Animated Golden Accent Line */}
           <motion.div
             initial={{ opacity: 0, y: 12 }}
@@ -87,13 +87,13 @@ export const HeroSection: React.FC = () => {
           </motion.div>
 
           {/* Two-Line Staggered Headline Reveal */}
-          <h1 className="font-display text-4xl font-extrabold leading-[1.06] tracking-[-0.025em] sm:text-6xl lg:text-[70px]">
+          <h1 className="font-display text-[34px] font-extrabold leading-[1.08] tracking-[-0.025em] sm:text-5xl lg:text-[54px] xl:text-[62px]">
             <span className="block overflow-hidden pb-1">
               <motion.span
                 initial={{ y: '112%', opacity: 0 }}
                 animate={{ y: '0%', opacity: 1 }}
                 transition={{ duration: 0.8, delay: 0.16, ease: LUXURY_EASE }}
-                className="block text-[#FAFAF7]"
+                className="block text-[#FAFAF7] sm:whitespace-nowrap"
               >
                 Driven by Excellence.
               </motion.span>
@@ -103,7 +103,7 @@ export const HeroSection: React.FC = () => {
                 initial={{ y: '112%', opacity: 0 }}
                 animate={{ y: '0%', opacity: 1 }}
                 transition={{ duration: 0.85, delay: 0.3, ease: LUXURY_EASE }}
-                className="block text-[#D4AF37]"
+                className="block text-[#D4AF37] sm:whitespace-nowrap"
               >
                 Defined by Innovation.
               </motion.span>
@@ -115,7 +115,7 @@ export const HeroSection: React.FC = () => {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.72, delay: 0.44, ease: LUXURY_EASE }}
-            className="mt-6 max-w-xl text-base leading-relaxed text-[#FAFAF7]/85 sm:text-lg lg:text-[19px]"
+            className="mt-5 max-w-lg text-[15px] leading-relaxed text-[#FAFAF7]/88 sm:text-base lg:text-[17px]"
           >
             Experience a new standard in automotive discovery, trusted dealerships and seamless
             vehicle delivery. Discover a world where exceptional vehicles meet intelligent
