@@ -64,7 +64,7 @@ export const Footer: React.FC = () => {
         </div>
 
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-white/50 sm:flex-row">
-          <p>© {new Date().getFullYear()} AutoNexa. Find It. Drive It. Own It.</p>
+          <p>© {new Date().getFullYear()} AutoNexa. Driven by Excellence. Defined by Innovation.</p>
           <p>Driving the Next Generation. · Automotive. Technology. Mobility.</p>
         </div>
       </div>

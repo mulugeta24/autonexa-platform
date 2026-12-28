@@ -2,7 +2,7 @@ import { Language } from '../types';
 
 export const TRANSLATIONS: Record<Language, Record<string, string>> = {
   en: {
-    brandSlogan: 'Find It. Drive It. Own It.',
+    brandSlogan: 'Driven by Excellence. Defined by Innovation.',
     secondarySlogan: 'Driving the Next Generation.',
     navHome: 'Home',
     navBuy: 'Buy a Car',
