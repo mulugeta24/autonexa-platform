@@ -48,8 +48,8 @@ export const HeroSection: React.FC = () => {
 
       {/* Main Hero Content */}
       <div className="relative z-10 mx-auto flex min-h-[calc(92vh-14rem)] max-w-[1440px] flex-col justify-center px-4 sm:px-6 lg:px-10">
-        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-7 xl:col-span-6">
+        <div className="max-w-2xl">
+          <div>
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
@@ -128,40 +128,6 @@ export const HeroSection: React.FC = () => {
                 Buy · Sell · Deliver Nationwide
               </span>
             </div>
-          </div>
-
-          {/* Right Floating Spec Card */}
-          <div className="hidden lg:flex lg:col-span-5 xl:col-span-6 justify-end">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={slide.id}
-                initial={{ opacity: 0, x: 24 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: -16 }}
-                transition={{ duration: 0.45 }}
-                className="w-80 rounded-2xl border border-[#D4AF37]/25 bg-[#032B22]/75 p-5 backdrop-blur-xl shadow-2xl"
-              >
-                <div className="flex items-center justify-between border-b border-white/10 pb-3">
-                  <span className="text-[10.5px] font-semibold uppercase tracking-[0.18em] text-[#F5C451]">
-                    Recommended Spotlight
-                  </span>
-                  <span className="text-[11px] text-white/55 tabular-nums">
-                    0{current + 1} / 0{HERO_SLIDES.length}
-                  </span>
-                </div>
-                <p className="mt-3 font-display text-lg font-semibold leading-snug text-white">
-                  {slide.vehicleName}
-                </p>
-                <div className="mt-4 grid grid-cols-3 gap-2">
-                  {slide.specs.map((spec) => (
-                    <div key={spec.label} className="rounded-xl bg-white/6 p-2.5">
-                      <p className="text-[10px] text-white/55">{spec.label}</p>
-                      <p className="mt-1 text-xs font-bold text-[#F5C451] tabular-nums">{spec.value}</p>
-                    </div>
-                  ))}
-                </div>
-              </motion.div>
-            </AnimatePresence>
           </div>
         </div>
 
