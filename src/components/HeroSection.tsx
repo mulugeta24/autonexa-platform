@@ -63,49 +63,65 @@ export const HeroSection: React.FC = () => {
             </motion.div>
 
             <motion.h1
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.65, delay: 0.08 }}
-              className="font-display text-4xl font-bold leading-[1.05] tracking-tight text-white sm:text-6xl lg:text-[68px]"
+              className="font-display text-4xl font-extrabold leading-[1.03] tracking-[-0.025em] sm:text-6xl lg:text-[72px]"
             >
-              Find It. Drive It.{' '}
-              <span className="gold-shimmer-text block sm:inline">Own It.</span>
+              <span className="block overflow-hidden pb-1">
+                <motion.span
+                  initial={{ y: '110%', opacity: 0 }}
+                  animate={{ y: '0%', opacity: 1 }}
+                  transition={{ duration: 0.78, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+                  className="block text-[#FAFAF7]"
+                >
+                  Redefining Mobility.
+                </motion.span>
+              </span>
+              <span className="block overflow-hidden pb-1">
+                <motion.span
+                  initial={{ y: '110%', opacity: 0 }}
+                  animate={{ y: '0%', opacity: 1 }}
+                  transition={{ duration: 0.82, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                  className="block text-[#D4AF37]"
+                >
+                  Driving Excellence.
+                </motion.span>
+              </span>
             </motion.h1>
 
             <motion.p
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.65, delay: 0.16 }}
-              className="mt-5 max-w-xl text-base leading-relaxed text-white/82 sm:text-lg"
+              transition={{ duration: 0.7, delay: 0.38, ease: [0.22, 1, 0.36, 1] }}
+              className="mt-6 max-w-xl text-base leading-relaxed text-[#FAFAF7]/85 sm:text-lg lg:text-[19px]"
             >
-              {t('heroSupport')}
+              Discover exceptional vehicles, trusted dealerships and intelligent automotive
+              solutions — all in one seamless experience.
             </motion.p>
 
             <motion.div
-              initial={{ opacity: 0, y: 18 }}
+              initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.24 }}
-              className="mt-8 flex flex-wrap items-center gap-3.5"
+              transition={{ duration: 0.65, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
+              className="mt-9 flex flex-wrap items-center gap-4"
             >
               <a
                 href="#featured"
-                className="group inline-flex items-center gap-2 rounded-full bg-[#D4AF37] px-6 py-3.5 text-sm font-bold text-[#032B22] shadow-lg shadow-[#D4AF37]/20 transition-all hover:bg-[#F5C451] hover:-translate-y-0.5"
+                className="group inline-flex items-center gap-2 rounded-full bg-[#D4AF37] px-7 py-3.5 text-sm font-bold text-[#032B22] shadow-lg shadow-[#D4AF37]/20 transition-all hover:bg-[#F5C451] hover:-translate-y-0.5"
               >
-                {t('heroExplore')}
+                Explore Vehicles
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
               </a>
 
               <a
-                href="#sell-cta"
-                className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-md transition-all hover:border-[#D4AF37] hover:bg-white/16"
+                href="#services"
+                className="inline-flex items-center gap-2 rounded-full border border-[#FAFAF7]/35 bg-white/8 px-7 py-3.5 text-sm font-semibold text-[#FAFAF7] backdrop-blur-md transition-all hover:border-[#D4AF37] hover:bg-white/15 hover:text-[#F5C451]"
               >
-                {t('heroSell')}
+                Discover AutoNexa
               </a>
 
               <button
                 type="button"
                 onClick={() => setDemoModalOpen(true)}
-                className="inline-flex items-center gap-2.5 rounded-full px-4 py-3 text-sm font-medium text-white/90 transition-colors hover:text-[#F5C451]"
+                className="inline-flex items-center gap-2.5 rounded-full px-3 py-3 text-sm font-medium text-white/90 transition-colors hover:text-[#F5C451]"
               >
                 <span className="flex h-9 w-9 items-center justify-center rounded-full border border-[#D4AF37]/60 bg-[#032B22]/70 text-[#F5C451]">
                   <Play className="h-3.5 w-3.5 fill-current ml-0.5" />
