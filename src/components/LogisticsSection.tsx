@@ -50,15 +50,13 @@ export const LogisticsSection: React.FC = () => {
               {t('deliveryTitle')}
             </h2>
             <p className="mt-4 max-w-xl text-base leading-relaxed text-white/75">
-              Selling or buying across cities shouldn’t be risky. AutoNexa Logistics moves single cars
-              and corporate fleets safely from Addis Ababa and Modjo Dry Port to any major city —
-              backed by enclosed carriers, photo condition logs, and digital handover confirmation.
+              {t('deliveryBody')}
             </p>
 
             {/* 7-Stage Lifecycle */}
             <div className="mt-8">
               <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#F5C451]">
-                Standardized 7-Stage Delivery Lifecycle
+                {t('lifecycleLabel')}
               </p>
               <div className="flex flex-wrap gap-2">
                 {LIFECYCLE_STEPS.map((step, i) => {
@@ -84,9 +82,9 @@ export const LogisticsSection: React.FC = () => {
 
             <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
               {[
-                { icon: Shield, title: 'Transit Inspection', desc: 'Photo documentation at pickup & drop-off' },
-                { icon: Navigation, title: 'Carrier Assignment', desc: 'Verified drivers & scheduled corridors' },
-                { icon: ClipboardCheck, title: 'Digital POD', desc: 'Electronic receipt & handover logs' },
+                { icon: Shield, title: t('featTransitTitle'), desc: t('featTransitDesc') },
+                { icon: Navigation, title: t('featCarrierTitle'), desc: t('featCarrierDesc') },
+                { icon: ClipboardCheck, title: t('featPodTitle'), desc: t('featPodDesc') },
               ].map((item) => {
                 const Icon = item.icon;
                 return (
@@ -106,21 +104,21 @@ export const LogisticsSection: React.FC = () => {
               <div className="mb-5 flex items-center justify-between border-b border-white/10 pb-4">
                 <div>
                   <h3 className="font-display text-xl font-bold text-white">
-                    Get an Instant Delivery Quote
+                    {t('quoteTitle')}
                   </h3>
                   <p className="text-xs text-white/60">
-                    Choose your route & carrier type — schedule pickup in under a minute.
+                    {t('quoteSubtitle')}
                   </p>
                 </div>
                 <span className="rounded-full bg-[#10B981]/20 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-[#10B981]">
-                  Live Dispatch
+                  {t('liveDispatch')}
                 </span>
               </div>
 
               <div className="space-y-4">
                 <div>
                   <label className="mb-1.5 block text-xs font-medium text-white/75">
-                    Select Delivery Corridor
+                    {t('selectCorridor')}
                   </label>
                   <select
                     value={selectedRoute.id}
@@ -148,8 +146,8 @@ export const LogisticsSection: React.FC = () => {
                         : 'border-white/12 bg-white/5 text-white/70 hover:bg-white/10'
                     }`}
                   >
-                    <p className="text-xs font-bold">Enclosed Carrier</p>
-                    <p className="mt-0.5 text-[11px] opacity-75">Maximum luxury protection</p>
+                    <p className="text-xs font-bold">{t('enclosedCarrier')}</p>
+                    <p className="mt-0.5 text-[11px] opacity-75">{t('enclosedDesc')}</p>
                   </button>
                   <button
                     type="button"
@@ -160,15 +158,15 @@ export const LogisticsSection: React.FC = () => {
                         : 'border-white/12 bg-white/5 text-white/70 hover:bg-white/10'
                     }`}
                   >
-                    <p className="text-xs font-bold">Open Flatbed</p>
-                    <p className="mt-0.5 text-[11px] opacity-75">Standard cost-efficient haul</p>
+                    <p className="text-xs font-bold">{t('openFlatbed')}</p>
+                    <p className="mt-0.5 text-[11px] opacity-75">{t('flatbedDesc')}</p>
                   </button>
                 </div>
 
                 <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-[#032B22]/90 p-5 border border-[#D4AF37]/20">
                   <div>
                     <p className="text-[11px] uppercase tracking-wider text-white/60">
-                      Estimated Demo Cost
+                      {t('estimatedCost')}
                     </p>
                     <p className="mt-1 font-display text-2xl font-bold text-[#F5C451] tabular-nums">
                       {formatETB(estimatedCost, lang)}
@@ -176,7 +174,7 @@ export const LogisticsSection: React.FC = () => {
                   </div>
                   <div className="text-right">
                     <p className="text-[11px] uppercase tracking-wider text-white/60">
-                      Est. Transit Time
+                      {t('estTransitTime')}
                     </p>
                     <p className="mt-1 text-base font-semibold text-white">{selectedRoute.days}</p>
                   </div>
@@ -197,7 +195,7 @@ export const LogisticsSection: React.FC = () => {
                   }}
                   className="w-full rounded-xl bg-[#D4AF37] py-3.5 text-sm font-bold text-[#032B22] transition hover:bg-[#F5C451]"
                 >
-                  Request Vehicle Transport Quote
+                  {t('requestTransportBtn')}
                 </button>
               </div>
 

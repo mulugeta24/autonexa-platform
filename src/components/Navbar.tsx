@@ -61,17 +61,17 @@ export const Navbar: React.FC = () => {
     { label: t('navHome'), to: '/' },
     { label: t('navBuy'), to: '/marketplace' },
     { label: t('navSell'), to: '/sell' },
-    { label: 'Delivery', to: '/delivery' },
-    { label: 'Dashboard', to: '/dashboard' },
+    { label: t('navDelivery'), to: '/delivery' },
+    { label: t('navDashboard'), to: '/dashboard' },
   ];
 
   const megaServices = [
-    { icon: Car, title: t('svcMarketplace'), desc: 'Browse live verified inventory', to: '/marketplace' },
-    { icon: BadgeDollarSign, title: t('svcSell'), desc: '7-step live listing wizard', to: '/sell' },
-    { icon: Truck, title: t('svcDelivery'), desc: 'Live dispatch & tracking', to: '/delivery' },
-    { icon: ShieldCheck, title: t('svcInspection'), desc: '150-point certification', to: '/marketplace' },
-    { icon: Building2, title: t('svcDealers'), desc: 'Dealer workspace & approvals', to: '/dashboard' },
-    { icon: Layers, title: t('svcFleet'), desc: 'Corporate & Admin portal', to: '/dashboard' },
+    { icon: Car, title: t('svcMarketplace'), desc: t('megaMarketplaceDesc'), to: '/marketplace' },
+    { icon: BadgeDollarSign, title: t('svcSell'), desc: t('megaSellDesc'), to: '/sell' },
+    { icon: Truck, title: t('svcDelivery'), desc: t('megaDeliveryDesc'), to: '/delivery' },
+    { icon: ShieldCheck, title: t('svcInspection'), desc: t('megaInspectionDesc'), to: '/marketplace' },
+    { icon: Building2, title: t('svcDealers'), desc: t('megaDealersDesc'), to: '/dashboard' },
+    { icon: Layers, title: t('svcFleet'), desc: t('megaFleetDesc'), to: '/dashboard' },
   ];
 
   return (
@@ -139,14 +139,14 @@ export const Navbar: React.FC = () => {
                 >
                   <div className="mb-3 flex items-center justify-between border-b border-[#032B22]/8 pb-2.5 dark:border-white/10">
                     <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#065F46] dark:text-[#D4AF37]">
-                      AutoNexa Mobility Ecosystem
+                      {t('navEcosystemTitle')}
                     </span>
                     <Link
                       to="/marketplace"
                       onClick={() => setServicesOpen(false)}
                       className="text-xs font-medium text-[#64748B] hover:text-[#065F46] dark:text-white/60"
                     >
-                      Open Marketplace →
+                      {t('navOpenMarketplace')}
                     </Link>
                   </div>
                   <div className="grid grid-cols-2 gap-2">
@@ -275,7 +275,7 @@ export const Navbar: React.FC = () => {
                   className="absolute right-0 top-full mt-2 w-80 rounded-2xl border border-[#032B22]/10 bg-white p-4 shadow-xl dark:border-[#D4AF37]/20 dark:bg-[#071914]"
                 >
                   <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-[#065F46] dark:text-[#D4AF37]">
-                    Live Activity Feed ({notifications.length})
+                    {t('navActivityFeed')} ({notifications.length})
                   </p>
                   <div className="max-h-72 space-y-2 overflow-y-auto text-xs">
                     {notifications.map((n) => (
@@ -335,7 +335,7 @@ export const Navbar: React.FC = () => {
                   solidNav ? 'text-[#DC2626] hover:bg-[#DC2626]/10' : 'text-white/80 hover:text-white'
                 }`}
               >
-                Exit
+                {t('navExit')}
               </button>
             </div>
           ) : (

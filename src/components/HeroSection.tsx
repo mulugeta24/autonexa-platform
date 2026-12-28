@@ -26,6 +26,8 @@ export const HeroSection: React.FC = () => {
   }, []);
 
   const slide = HERO_SLIDES[current];
+  const slideLocations = [t('heroLoc1'), t('heroLoc2'), t('heroLoc3')];
+  const activeLocation = slideLocations[current] ?? slide.location;
 
   const prevSlide = () => setCurrent((p) => (p - 1 + HERO_SLIDES.length) % HERO_SLIDES.length);
   const nextSlide = () => setCurrent((p) => (p + 1) % HERO_SLIDES.length);
@@ -82,7 +84,7 @@ export const HeroSection: React.FC = () => {
               className="h-[1.5px] w-10 origin-left bg-[#D4AF37]"
             />
             <span className="text-[11px] font-semibold uppercase tracking-[0.26em] text-[#D4AF37] sm:text-xs">
-              THE NEXT GENERATION OF AUTOMOTIVE
+              {t('heroEyebrow')}
             </span>
           </motion.div>
 
@@ -95,7 +97,7 @@ export const HeroSection: React.FC = () => {
                 transition={{ duration: 0.8, delay: 0.16, ease: LUXURY_EASE }}
                 className="block text-[#FAFAF7] sm:whitespace-nowrap"
               >
-                Driven by Excellence.
+                {t('heroTitleLine1')}
               </motion.span>
             </span>
             <span className="block overflow-hidden pb-1">
@@ -105,7 +107,7 @@ export const HeroSection: React.FC = () => {
                 transition={{ duration: 0.85, delay: 0.3, ease: LUXURY_EASE }}
                 className="block text-[#D4AF37] sm:whitespace-nowrap"
               >
-                Defined by Innovation.
+                {t('heroTitleLine2')}
               </motion.span>
             </span>
           </h1>
@@ -117,9 +119,7 @@ export const HeroSection: React.FC = () => {
             transition={{ duration: 0.72, delay: 0.44, ease: LUXURY_EASE }}
             className="mt-5 max-w-lg text-[15px] leading-relaxed text-[#FAFAF7]/88 sm:text-base lg:text-[17px]"
           >
-            Experience a new standard in automotive discovery, trusted dealerships and seamless
-            vehicle delivery. Discover a world where exceptional vehicles meet intelligent
-            mobility solutions.
+            {t('heroSupport')}
           </motion.p>
 
           {/* Primary & Secondary CTAs */}
@@ -133,7 +133,7 @@ export const HeroSection: React.FC = () => {
               href="#featured"
               className="group inline-flex items-center gap-2.5 rounded-full bg-[#D4AF37] px-7 py-3.5 text-sm font-bold text-[#032B22] shadow-lg shadow-[#D4AF37]/20 transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#F5C451]"
             >
-              <span>Explore Vehicles</span>
+              <span>{t('heroExplore')}</span>
               <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
             </a>
 
@@ -141,7 +141,7 @@ export const HeroSection: React.FC = () => {
               href="#services"
               className="inline-flex items-center gap-2 rounded-full border border-[#D4AF37] bg-transparent px-7 py-3.5 text-sm font-semibold text-[#FAFAF7] transition-all duration-300 hover:bg-[#D4AF37]/14 hover:text-[#F5C451]"
             >
-              Discover More
+              {t('heroDiscover')}
             </a>
           </motion.div>
 
@@ -158,7 +158,7 @@ export const HeroSection: React.FC = () => {
             </span>
             <span className="inline-flex items-center gap-1.5">
               <MapPin className="h-3.5 w-3.5 text-[#D4AF37]" />
-              {slide.location}
+              {activeLocation}
             </span>
           </motion.div>
         </div>
@@ -184,7 +184,7 @@ export const HeroSection: React.FC = () => {
             aria-label="Scroll to vehicle search"
             className="hidden sm:inline-flex flex-col items-center gap-1 text-[10px] font-medium uppercase tracking-[0.2em] text-[#FAFAF7]/60 transition hover:text-[#D4AF37]"
           >
-            <span>Scroll</span>
+            <span>{t('heroScroll')}</span>
             <motion.span
               animate={{ y: [0, 5, 0] }}
               transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}

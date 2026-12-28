@@ -21,42 +21,42 @@ export const Footer: React.FC = () => {
 
           <div className="lg:col-span-2">
             <h4 className="font-display text-sm font-bold uppercase tracking-wider text-[#F5C451]">
-              Marketplace
+              {t('footerMarketplace')}
             </h4>
             <ul className="mt-4 space-y-2.5 text-sm text-white/70">
-              <li><a href="#featured" className="hover:text-white">Buy a Car</a></li>
-              <li><a href="#sell-cta" className="hover:text-white">Sell a Car</a></li>
-              <li><a href="#brands" className="hover:text-white">Browse by Brand</a></li>
-              <li><a href="#ev-discovery" className="hover:text-white">Electric Vehicles</a></li>
+              <li><a href="#featured" className="hover:text-white">{t('navBuy')}</a></li>
+              <li><a href="#sell-cta" className="hover:text-white">{t('navSell')}</a></li>
+              <li><a href="#brands" className="hover:text-white">{t('brandsEyebrow')}</a></li>
+              <li><a href="#ev-discovery" className="hover:text-white">{t('catElectric')}</a></li>
             </ul>
           </div>
 
           <div className="lg:col-span-3">
             <h4 className="font-display text-sm font-bold uppercase tracking-wider text-[#F5C451]">
-              Enterprise & Logistics
+              {t('footerEnterprise')}
             </h4>
             <ul className="mt-4 space-y-2.5 text-sm text-white/70">
-              <li><a href="#logistics" className="hover:text-white">AutoNexa Logistics</a></li>
-              <li><a href="#fleet" className="hover:text-white">Corporate Fleet Management</a></li>
-              <li><a href="#services" className="hover:text-white">150-Point Inspection</a></li>
-              <li><a href="#brands" className="hover:text-white">Verified Dealer Network</a></li>
+              <li><a href="#logistics" className="hover:text-white">{t('deliveryEyebrow')}</a></li>
+              <li><a href="#fleet" className="hover:text-white">{t('svcFleet')}</a></li>
+              <li><a href="#services" className="hover:text-white">{t('svcInspection')}</a></li>
+              <li><a href="#brands" className="hover:text-white">{t('svcDealers')}</a></li>
             </ul>
           </div>
 
           <div className="lg:col-span-3">
             <h4 className="font-display text-sm font-bold uppercase tracking-wider text-[#F5C451]">
-              Platform & Localization
+              {t('footerPlatform')}
             </h4>
             <ul className="mt-4 space-y-2.5 text-sm text-white/70">
-              <li>Addis Ababa, Ethiopia</li>
-              <li>Currency: Ethiopian Birr (ETB)</li>
+              <li>{t('footerLocation')}</li>
+              <li>{t('footerCurrency')}</li>
               <li>
                 <button
                   type="button"
                   onClick={() => setLang(lang === 'en' ? 'am' : 'en')}
                   className="text-[#F5C451] hover:underline"
                 >
-                  Switch Language: {lang === 'en' ? 'አማርኛ (Amharic)' : 'English'}
+                  {t('footerSwitchLang')} {lang === 'en' ? 'አማርኛ (Amharic)' : 'English'}
                 </button>
               </li>
             </ul>
@@ -64,8 +64,8 @@ export const Footer: React.FC = () => {
         </div>
 
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-white/50 sm:flex-row">
-          <p>© {new Date().getFullYear()} AutoNexa. Driven by Excellence. Defined by Innovation.</p>
-          <p>Driving the Next Generation. · Automotive. Technology. Mobility.</p>
+          <p>© {new Date().getFullYear()} {t('brandName')}. {t('footerCopyright')}</p>
+          <p>{t('footerSubline')}</p>
         </div>
       </div>
     </footer>

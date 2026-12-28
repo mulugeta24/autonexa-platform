@@ -74,7 +74,7 @@ export const SearchPanel: React.FC = () => {
           </div>
           <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#64748B] dark:text-white/60">
             <ShieldCheck className="h-3.5 w-3.5 text-[#10B981]" />
-            Default currency: <strong className="text-[#032B22] dark:text-[#F5C451]">ETB</strong>
+            {t('defaultCurrency')} <strong className="text-[#032B22] dark:text-[#F5C451]">{t('currencyCode')}</strong>
           </span>
         </div>
 
@@ -100,7 +100,7 @@ export const SearchPanel: React.FC = () => {
                   onChange={(e) => setSearchFilters((p) => ({ ...p, brand: e.target.value }))}
                   className="h-12 w-full rounded-xl border border-[#032B22]/12 bg-white px-3 text-sm text-[#101614] outline-none focus:border-[#065F46] dark:border-white/12 dark:bg-[#0B221B] dark:text-white"
                 >
-                  <option value="All Brands">All Brands</option>
+                  <option value="All Brands">{t('allBrands')}</option>
                   {BRANDS.map((b) => (
                     <option key={b.id} value={b.name}>{b.name}</option>
                   ))}
@@ -114,11 +114,11 @@ export const SearchPanel: React.FC = () => {
                   onChange={(e) => setSearchFilters((p) => ({ ...p, fuelType: e.target.value }))}
                   className="h-12 w-full rounded-xl border border-[#032B22]/12 bg-white px-3 text-sm text-[#101614] outline-none focus:border-[#065F46] dark:border-white/12 dark:bg-[#0B221B] dark:text-white"
                 >
-                  <option value="All Fuel">All Fuel Types</option>
-                  <option value="Electric">Electric (EV)</option>
-                  <option value="Hybrid">Hybrid</option>
-                  <option value="Petrol">Petrol</option>
-                  <option value="Diesel">Diesel</option>
+                  <option value="All Fuel">{t('allFuelTypes')}</option>
+                  <option value="Electric">{t('fuelElectric')}</option>
+                  <option value="Hybrid">{t('fuelHybrid')}</option>
+                  <option value="Petrol">{t('fuelPetrol')}</option>
+                  <option value="Diesel">{t('fuelDiesel')}</option>
                 </select>
               </div>
 
@@ -149,12 +149,12 @@ export const SearchPanel: React.FC = () => {
 
             {/* Smart Quick Suggestions */}
             <div className="flex flex-wrap items-center gap-2 text-xs">
-              <span className="font-medium text-[#64748B] dark:text-white/55">Popular:</span>
+              <span className="font-medium text-[#64748B] dark:text-white/55">{t('popularLabel')}</span>
               {[
-                { label: 'Electric EVs', apply: { fuelType: 'Electric', brand: 'All Brands', query: '' } },
-                { label: 'Land Cruiser 300', apply: { query: 'Land Cruiser', fuelType: 'All Fuel', brand: 'Toyota' } },
-                { label: 'Hybrid SUVs', apply: { fuelType: 'Hybrid', brand: 'All Brands', query: '' } },
-                { label: 'Pickups in Adama', apply: { query: 'Hilux', location: 'All Locations', fuelType: 'All Fuel' } },
+                { label: t('chipEVs'), apply: { fuelType: 'Electric', brand: 'All Brands', query: '' } },
+                { label: t('chipLC300'), apply: { query: 'Land Cruiser', fuelType: 'All Fuel', brand: 'Toyota' } },
+                { label: t('chipHybridSUVs'), apply: { fuelType: 'Hybrid', brand: 'All Brands', query: '' } },
+                { label: t('chipPickups'), apply: { query: 'Hilux', location: 'All Locations', fuelType: 'All Fuel' } },
               ].map((chip) => (
                 <button
                   key={chip.label}
@@ -184,7 +184,7 @@ export const SearchPanel: React.FC = () => {
                   }
                   className="ml-auto font-semibold text-[#DC2626] hover:underline"
                 >
-                  Reset filters
+                  {t('resetFilters')}
                 </button>
               )}
             </div>
@@ -205,7 +205,7 @@ export const SearchPanel: React.FC = () => {
               type="text"
               value={sellMake}
               onChange={(e) => setSellMake(e.target.value)}
-              placeholder="Make & Model (e.g., Toyota Corolla Cross 2023)"
+              placeholder={t('sellPlaceholder')}
               className="h-12 rounded-xl border border-[#032B22]/12 bg-white px-4 text-sm outline-none focus:border-[#065F46] md:col-span-5 dark:border-white/12 dark:bg-[#0B221B] dark:text-white"
             />
             <select
@@ -228,7 +228,7 @@ export const SearchPanel: React.FC = () => {
               type="submit"
               className="h-12 rounded-xl bg-[#D4AF37] px-4 text-sm font-bold text-[#032B22] transition hover:bg-[#F5C451] md:col-span-2"
             >
-              Start Listing
+              {t('startListing')}
             </button>
           </form>
         )}
@@ -270,7 +270,7 @@ export const SearchPanel: React.FC = () => {
               type="submit"
               className="h-12 rounded-xl bg-[#065F46] px-4 text-sm font-semibold text-white transition hover:bg-[#032B22] md:col-span-2"
             >
-              Book Slot
+              {t('bookSlot')}
             </button>
           </form>
         )}
@@ -283,14 +283,14 @@ export const SearchPanel: React.FC = () => {
                 type="text"
                 value={trackingInput}
                 onChange={(e) => setTrackingInput(e.target.value)}
-                placeholder="Enter Tracking ID (e.g., ANX-DEL-2026-4812)"
+                placeholder={t('trackPlaceholder')}
                 className="h-12 flex-1 rounded-xl border border-[#032B22]/12 bg-white px-4 font-mono text-sm outline-none focus:border-[#065F46] dark:border-white/12 dark:bg-[#0B221B] dark:text-white"
               />
               <button
                 type="submit"
                 className="h-12 rounded-xl bg-[#032B22] px-6 text-sm font-semibold text-[#F5C451] transition hover:bg-[#065F46] hover:text-white"
               >
-                Track Shipment
+                {t('trackBtn')}
               </button>
             </form>
             <div className="flex flex-col justify-between gap-3 rounded-2xl border border-[#065F46]/15 bg-[#F1F5F4]/80 p-4 sm:flex-row sm:items-center dark:border-[#D4AF37]/20 dark:bg-white/5">
@@ -313,7 +313,7 @@ export const SearchPanel: React.FC = () => {
               </div>
               <div className="w-full sm:w-44">
                 <div className="mb-1 flex justify-between text-[11px] font-semibold tabular-nums text-[#065F46] dark:text-[#F5C451]">
-                  <span>Demo Progress</span>
+                  <span>{t('demoProgress')}</span>
                   <span>{trackedResult.progressPct}%</span>
                 </div>
                 <div className="h-2 overflow-hidden rounded-full bg-[#032B22]/10 dark:bg-white/10">

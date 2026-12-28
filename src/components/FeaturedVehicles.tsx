@@ -21,20 +21,20 @@ import { formatETB } from '../data/mockData';
 import { VehicleCategory } from '../types';
 import { useApp } from '../context/AppContext';
 
-const CATEGORY_META: { id: VehicleCategory; label: string; icon: React.ElementType }[] = [
-  { id: 'All', label: 'All Vehicles', icon: Car },
-  { id: 'SUV', label: 'SUVs', icon: ShieldCheck },
-  { id: 'Sedan', label: 'Sedans', icon: Car },
-  { id: 'Hatchback', label: 'Hatchbacks', icon: Car },
-  { id: 'Coupe', label: 'Coupes', icon: BadgeCheck },
-  { id: 'Convertible', label: 'Convertibles', icon: BadgeCheck },
-  { id: 'Pickup', label: 'Pickups', icon: Truck },
-  { id: 'Van', label: 'Vans & Minibuses', icon: Truck },
-  { id: 'Truck', label: 'Trucks', icon: Truck },
-  { id: 'Electric', label: 'Electric (EV)', icon: Zap },
-  { id: 'Hybrid', label: 'Hybrids', icon: Fuel },
-  { id: 'Luxury', label: 'Luxury', icon: BadgeCheck },
-  { id: 'Commercial', label: 'Commercial', icon: Truck },
+const CATEGORY_META: { id: VehicleCategory; labelKey: string; icon: React.ElementType }[] = [
+  { id: 'All', labelKey: 'catAll', icon: Car },
+  { id: 'SUV', labelKey: 'catSUV', icon: ShieldCheck },
+  { id: 'Sedan', labelKey: 'catSedan', icon: Car },
+  { id: 'Hatchback', labelKey: 'catHatchback', icon: Car },
+  { id: 'Coupe', labelKey: 'catCoupe', icon: BadgeCheck },
+  { id: 'Convertible', labelKey: 'catConvertible', icon: BadgeCheck },
+  { id: 'Pickup', labelKey: 'catPickup', icon: Truck },
+  { id: 'Van', labelKey: 'catVan', icon: Truck },
+  { id: 'Truck', labelKey: 'catTruck', icon: Truck },
+  { id: 'Electric', labelKey: 'catElectric', icon: Zap },
+  { id: 'Hybrid', labelKey: 'catHybrid', icon: Fuel },
+  { id: 'Luxury', labelKey: 'catLuxury', icon: BadgeCheck },
+  { id: 'Commercial', labelKey: 'catCommercial', icon: Truck },
 ];
 
 export const FeaturedVehicles: React.FC = () => {
@@ -104,8 +104,7 @@ export const FeaturedVehicles: React.FC = () => {
               {t('featuredTitle')}
             </h2>
             <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#5B6663] sm:text-base dark:text-white/65">
-              Every vehicle type in one unified catalog — from executive sedans and electric
-              crossovers to rugged 4×4 pickups and commercial cargo trucks.
+              {t('featuredSubtitle')}
             </p>
           </div>
 
@@ -116,16 +115,16 @@ export const FeaturedVehicles: React.FC = () => {
               aria-label="Sort featured vehicles"
               className="h-10 rounded-full border border-[#0A1613]/12 bg-white px-4 text-xs font-semibold text-[#0A1613] outline-none focus:border-[#057A55] dark:border-white/15 dark:bg-[#0F1614] dark:text-white"
             >
-              <option value="featured">Sort: Recommended</option>
-              <option value="newest">Newest Year</option>
-              <option value="price-asc">Price: Low to High</option>
-              <option value="price-desc">Price: High to Low</option>
+              <option value="featured">{t('sortRecommended')}</option>
+              <option value="newest">{t('sortNewest')}</option>
+              <option value="price-asc">{t('sortPriceAsc')}</option>
+              <option value="price-desc">{t('sortPriceDesc')}</option>
             </select>
             <Link
               to="/marketplace"
               className="inline-flex h-10 items-center gap-1.5 rounded-full bg-[#0A1613] px-5 text-xs font-semibold text-[#F6CF70] transition hover:bg-[#057A55] hover:text-white dark:bg-[#E2B857] dark:text-[#0A1613]"
             >
-              Full Catalog
+              {t('fullCatalog')}
               <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>
@@ -150,7 +149,7 @@ export const FeaturedVehicles: React.FC = () => {
                 }`}
               >
                 <Icon className="h-3.5 w-3.5" />
-                <span>{cat.label}</span>
+                <span>{t(cat.labelKey)}</span>
                 <span
                   className={`rounded-full px-1.5 py-0.5 text-[10px] font-bold tabular-nums ${
                     active
@@ -169,10 +168,10 @@ export const FeaturedVehicles: React.FC = () => {
         {filteredVehicles.length === 0 ? (
           <div className="rounded-3xl border border-dashed border-[#0A1613]/15 bg-white p-14 text-center dark:border-white/15 dark:bg-[#0F1614]">
             <p className="font-display text-xl font-bold text-[#0A1613] dark:text-white">
-              No vehicles match those exact filters
+              {t('noMatchTitle')}
             </p>
             <p className="mt-2 text-sm text-[#5B6663] dark:text-white/60">
-              Try resetting your search filters or exploring all categories.
+              {t('noMatchDesc')}
             </p>
             <button
               type="button"
@@ -190,7 +189,7 @@ export const FeaturedVehicles: React.FC = () => {
               }}
               className="mt-5 rounded-full bg-[#057A55] px-6 py-2.5 text-sm font-semibold text-white hover:bg-[#032B22]"
             >
-              Show All Vehicles
+              {t('showAllBtn')}
             </button>
           </div>
         ) : (
@@ -290,7 +289,7 @@ export const FeaturedVehicles: React.FC = () => {
                         <Calendar className="h-3.5 w-3.5 text-[#5B6663]" /> {vehicle.year}
                       </span>
                       <span className="inline-flex items-center gap-1.5 tabular-nums">
-                        <Gauge className="h-3.5 w-3.5 text-[#5B6663]" /> {vehicle.mileageKm.toLocaleString()} km
+                        <Gauge className="h-3.5 w-3.5 text-[#5B6663]" /> {vehicle.mileageKm.toLocaleString()} {t('kmUnit')}
                       </span>
                       <span className="inline-flex items-center gap-1.5">
                         <Fuel className="h-3.5 w-3.5 text-[#5B6663]" /> {vehicle.fuelType}
@@ -304,7 +303,7 @@ export const FeaturedVehicles: React.FC = () => {
                     <div className="mt-auto flex items-end justify-between gap-2 pt-4">
                       <div>
                         <p className="text-[10px] font-semibold uppercase tracking-wider text-[#5B6663] dark:text-white/50">
-                          {vehicle.deliveryAvailable ? 'Delivery Ready' : 'Showroom'}
+                          {vehicle.deliveryAvailable ? t('deliveryReady') : t('showroomOnly')}
                         </p>
                         <p className="font-display text-lg font-bold text-[#0A1613] tabular-nums dark:text-[#F6CF70]">
                           {formatETB(vehicle.priceETB, lang)}
@@ -314,7 +313,7 @@ export const FeaturedVehicles: React.FC = () => {
                         to={`/vehicle/${vehicle.id}`}
                         className="inline-flex items-center gap-1 rounded-xl bg-[#0A1613] px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-[#057A55] dark:bg-[#E2B857] dark:text-[#0A1613] dark:hover:bg-[#F6CF70]"
                       >
-                        Details
+                        {t('detailsBtn')}
                         <ArrowRight className="h-3.5 w-3.5" />
                       </Link>
                     </div>
@@ -329,10 +328,10 @@ export const FeaturedVehicles: React.FC = () => {
         <div className="mt-12 flex flex-col items-center justify-between gap-4 rounded-2xl border border-[#0A1613]/8 bg-white px-6 py-5 sm:flex-row dark:border-white/10 dark:bg-[#0F1614]">
           <div>
             <p className="font-display text-base font-bold text-[#0A1613] dark:text-white">
-              Have a car to sell — or looking for a specific model?
+              {t('bottomBarTitle')}
             </p>
             <p className="text-xs text-[#5B6663] dark:text-white/60">
-              Publish any vehicle type in minutes and reach verified buyers across Ethiopia.
+              {t('bottomBarDesc')}
             </p>
           </div>
           <div className="flex flex-wrap gap-2.5">
@@ -341,13 +340,13 @@ export const FeaturedVehicles: React.FC = () => {
               className="inline-flex items-center gap-1.5 rounded-full bg-[#D4AF37] px-5 py-2.5 text-xs font-bold text-[#0A1613] transition hover:bg-[#F6CF70]"
             >
               <Plus className="h-4 w-4" />
-              List Your Vehicle
+              {t('listYourVehicle')}
             </Link>
             <Link
               to="/marketplace"
               className="inline-flex items-center gap-1.5 rounded-full border border-[#0A1613]/15 px-5 py-2.5 text-xs font-semibold text-[#0A1613] transition hover:border-[#057A55] dark:border-white/20 dark:text-white"
             >
-              Open Full Marketplace
+              {t('openFullMarketplace')}
             </Link>
           </div>
         </div>

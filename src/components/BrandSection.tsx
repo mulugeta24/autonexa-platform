@@ -29,7 +29,7 @@ export const BrandSection: React.FC = () => {
             </h2>
           </div>
           <p className="text-xs text-[#64748B] dark:text-white/55">
-            Listing counts shown are representative Phase 1 sample metrics.
+            {t('brandsNote')}
           </p>
         </div>
 
@@ -55,7 +55,7 @@ export const BrandSection: React.FC = () => {
                   {brand.highlight}
                 </p>
                 <p className="mt-2 text-[11px] font-semibold text-[#065F46] tabular-nums dark:text-[#D4AF37]">
-                  {brand.count} sample listings
+                  {brand.count} {t('sampleListings')}
                 </p>
               </div>
             </button>

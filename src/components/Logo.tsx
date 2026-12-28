@@ -1,4 +1,5 @@
 import React from 'react';
+import { useApp } from '../context/AppContext';
 
 interface LogoProps {
   inverted?: boolean;
@@ -6,6 +7,7 @@ interface LogoProps {
 }
 
 export const Logo: React.FC<LogoProps> = ({ inverted = false, compact = false }) => {
+  const { lang, t } = useApp();
   return (
     <span className="inline-flex items-center gap-2.5 select-none">
       <span className="relative flex h-9 w-9 items-center justify-center rounded-xl bg-[#032B22] ring-1 ring-[#D4AF37]/50 shadow-sm">
@@ -40,14 +42,20 @@ export const Logo: React.FC<LogoProps> = ({ inverted = false, compact = false })
               inverted ? 'text-white' : 'text-[#032B22] dark:text-white'
             }`}
           >
-            Auto<span className="text-[#D4AF37]">Nexa</span>
+            {lang === 'am' ? (
+              <span className="text-[#D4AF37]">{t('brandName')}</span>
+            ) : (
+              <>
+                Auto<span className="text-[#D4AF37]">Nexa</span>
+              </>
+            )}
           </span>
           <span
             className={`mt-0.5 text-[9.5px] font-medium uppercase tracking-[0.2em] ${
               inverted ? 'text-white/65' : 'text-[#64748B] dark:text-white/60'
             }`}
           >
-            Mobility Ecosystem
+            {t('brandTagline')}
           </span>
         </span>
       )}

@@ -15,7 +15,7 @@ import { FAQS, INSIGHTS } from '../data/mockData';
 import { useApp } from '../context/AppContext';
 
 export const EcosystemSections: React.FC = () => {
-  const { notify, setAuthModalMode, setSearchFilters } = useApp();
+  const { t, notify, setAuthModalMode, setSearchFilters } = useApp();
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [email, setEmail] = useState('');
 
@@ -47,14 +47,13 @@ export const EcosystemSections: React.FC = () => {
               <div className="flex flex-col justify-center p-8 sm:p-12 lg:col-span-6">
                 <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-[#10B981]/12 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-[#065F46] dark:text-[#10B981]">
                   <Zap className="h-3.5 w-3.5" />
-                  Electric Mobility Hub
+                  {t('evBadge')}
                 </span>
                 <h2 className="mt-4 font-display text-3xl font-bold tracking-tight text-[#032B22] sm:text-4xl dark:text-white">
-                  Built for Ethiopia’s Rapid Shift to Electric Vehicles
+                  {t('evTitle')}
                 </h2>
                 <p className="mt-3 text-base leading-relaxed text-[#64748B] dark:text-white/65">
-                  Explore verified electric sedans and SUVs from BYD, Hyundai, and Volkswagen with
-                  transparent battery health reports, range specs, and home-charging readiness notes.
+                  {t('evDesc')}
                 </p>
                 <div className="mt-6 grid grid-cols-3 gap-3">
                   {[
@@ -76,7 +75,7 @@ export const EcosystemSections: React.FC = () => {
                   }}
                   className="mt-7 inline-flex w-fit items-center gap-2 rounded-full bg-[#032B22] px-6 py-3 text-sm font-semibold text-[#F5C451] transition hover:bg-[#065F46] hover:text-white"
                 >
-                  Browse Electric Vehicles
+                  {t('evBrowseBtn')}
                   <ArrowRight className="h-4 w-4" />
                 </button>
               </div>
@@ -98,11 +97,10 @@ export const EcosystemSections: React.FC = () => {
                 AutoNexa Fleet · B2B & NGO
               </span>
               <h3 className="mt-2 font-display text-2xl font-bold text-[#032B22] sm:text-3xl dark:text-white">
-                Enterprise Corporate Fleet Management
+                {t('fleetTitle')}
               </h3>
               <p className="mt-3 text-sm leading-relaxed text-[#64748B] dark:text-white/65">
-                Designed for banks, telecoms, construction firms, NGOs, and public institutions to manage
-                procurement approvals, driver assignments, maintenance schedules, insurance, and fuel logs.
+                {t('fleetDesc')}
               </p>
               <ul className="mt-5 space-y-2 text-sm text-[#101614]/85 dark:text-white/80">
                 <li>• Multi-level purchase & maintenance approval workflows</li>
@@ -114,7 +112,7 @@ export const EcosystemSections: React.FC = () => {
                 onClick={() => notify('Enterprise Fleet portal workspace is queued for Phase 4.', 'info')}
                 className="mt-7 inline-flex items-center gap-2 rounded-full bg-[#065F46] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#032B22]"
               >
-                Request Corporate Demo
+                {t('fleetCta')}
                 <ArrowRight className="h-4 w-4" />
               </button>
             </div>
@@ -128,11 +126,10 @@ export const EcosystemSections: React.FC = () => {
                 Dealership Operating System
               </span>
               <h3 className="mt-2 font-display text-2xl font-bold text-white sm:text-3xl">
-                Scale Your Dealership Across Multiple Branches
+                {t('dealerTitle')}
               </h3>
               <p className="mt-3 text-sm leading-relaxed text-white/75">
-                Onboard verified showrooms with centralized inventory sync, CRM lead pipelines,
-                test-drive scheduling, staff RBAC permissions, and transparent analytics.
+                {t('dealerDesc')}
               </p>
               <ul className="mt-5 space-y-2 text-sm text-white/85">
                 <li>• Multi-branch showroom inventory & bulk import</li>
@@ -144,7 +141,7 @@ export const EcosystemSections: React.FC = () => {
                 onClick={() => setAuthModalMode('signup')}
                 className="mt-7 inline-flex items-center gap-2 rounded-full bg-[#D4AF37] px-5 py-2.5 text-sm font-bold text-[#032B22] transition hover:bg-[#F5C451]"
               >
-                Apply as a Verified Dealer
+                {t('dealerCta')}
                 <ArrowRight className="h-4 w-4" />
               </button>
             </div>
@@ -157,10 +154,10 @@ export const EcosystemSections: React.FC = () => {
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
           <div className="mb-12 text-center">
             <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#065F46] dark:text-[#D4AF37]">
-              How It Works & Trust Architecture
+              {t('whyEyebrow')}
             </span>
             <h2 className="mt-2 font-display text-3xl font-bold text-[#032B22] sm:text-4xl dark:text-white">
-              Security, Verification & Transparency First
+              {t('whyTitle')}
             </h2>
           </div>
 
@@ -207,21 +204,20 @@ export const EcosystemSections: React.FC = () => {
           >
             <div className="max-w-2xl">
               <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#F5C451]">
-                Smart Selling · Direct Buyer Reach
+                {t('sellBannerEyebrow')}
               </span>
               <h3 className="mt-2 font-display text-2xl font-bold sm:text-3xl">
-                Sell Your Car Faster — Zero Guesswork
+                {t('sellBannerTitle')}
               </h3>
               <p className="mt-2 text-sm text-white/75">
-                List your vehicle with our guided 7-step workflow, reach verified buyers immediately,
-                and let AutoNexa handle inspection and nationwide delivery upon sale.
+                {t('sellBannerDesc')}
               </p>
             </div>
             <Link
               to="/sell"
               className="shrink-0 rounded-full bg-[#D4AF37] px-7 py-3.5 text-sm font-bold text-[#032B22] shadow-lg transition hover:bg-[#F5C451]"
             >
-              List Your Car Now
+              {t('sellBannerBtn')}
             </Link>
           </div>
         </div>
@@ -233,10 +229,10 @@ export const EcosystemSections: React.FC = () => {
           <div className="mb-10 flex items-end justify-between">
             <div>
               <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#065F46] dark:text-[#D4AF37]">
-                Automotive Intelligence
+                {t('insightsEyebrow')}
               </span>
               <h2 className="mt-2 font-display text-3xl font-bold text-[#032B22] dark:text-white">
-                Insights & Guides
+                {t('insightsTitle')}
               </h2>
             </div>
           </div>
@@ -264,7 +260,7 @@ export const EcosystemSections: React.FC = () => {
           {/* FAQ Accordion */}
           <div className="mx-auto mt-20 max-w-3xl">
             <h2 className="mb-8 text-center font-display text-3xl font-bold text-[#032B22] dark:text-white">
-              Frequently Asked Questions
+              {t('faqTitle')}
             </h2>
             <div className="space-y-3">
               {FAQS.map((item, idx) => {
@@ -302,24 +298,24 @@ export const EcosystemSections: React.FC = () => {
           <div className="mx-auto mt-20 max-w-2xl rounded-3xl border border-[#032B22]/10 bg-white p-8 text-center shadow-sm dark:border-[#D4AF37]/20 dark:bg-[#0B1E18]">
             <Mail className="mx-auto h-7 w-7 text-[#D4AF37]" />
             <h3 className="mt-3 font-display text-2xl font-bold text-[#032B22] dark:text-white">
-              Stay Ahead of Ethiopia’s Mobility Shift
+              {t('newsletterTitle')}
             </h3>
             <p className="mt-1.5 text-sm text-[#64748B] dark:text-white/65">
-              Receive verified EV arrival alerts, platform release updates, and market insights.
+              {t('newsletterDesc')}
             </p>
             <form onSubmit={handleNewsletter} className="mt-5 flex flex-col gap-2.5 sm:flex-row">
               <input
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="Enter your work or personal email"
+                placeholder={t('newsletterPlaceholder')}
                 className="h-12 flex-1 rounded-full border border-[#032B22]/15 bg-[#FAFAF7] px-5 text-sm outline-none focus:border-[#065F46] dark:border-white/15 dark:bg-[#071410] dark:text-white"
               />
               <button
                 type="submit"
                 className="h-12 rounded-full bg-[#032B22] px-6 text-sm font-semibold text-[#F5C451] transition hover:bg-[#065F46] hover:text-white"
               >
-                Subscribe
+                {t('subscribeBtn')}
               </button>
             </form>
           </div>

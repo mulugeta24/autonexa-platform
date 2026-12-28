@@ -53,7 +53,7 @@ export const ServicesSection: React.FC = () => {
             href="#featured"
             className="inline-flex items-center gap-2 self-start rounded-full border border-[#032B22]/15 bg-white px-5 py-2.5 text-sm font-semibold text-[#032B22] transition hover:border-[#D4AF37] hover:bg-[#032B22] hover:text-[#F5C451] dark:border-[#D4AF37]/30 dark:bg-white/5 dark:text-white"
           >
-            Explore Ecosystem
+            {t('exploreEcosystem')}
             <ArrowUpRight className="h-4 w-4" />
           </a>
         </div>
@@ -90,7 +90,7 @@ export const ServicesSection: React.FC = () => {
                   </span>
                   {svc.badge ? (
                     <span className="rounded-full bg-[#D4AF37]/15 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#032B22] dark:text-[#F5C451]">
-                      {svc.badge}
+                      {t('badgeNationwide')}
                     </span>
                   ) : (
                     <ArrowUpRight className="h-4 w-4 text-[#64748B]/50 transition group-hover:text-[#D4AF37]" />
