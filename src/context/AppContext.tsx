@@ -158,12 +158,17 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     loadFromStorage<UserSession | null>(STORAGE_KEYS.user, null)
   );
 
-  const [vehicles, setVehicles] = useState<Vehicle[]>(() =>
-    loadFromStorage<Vehicle[]>(
-      STORAGE_KEYS.vehicles,
-      FEATURED_VEHICLES.map((v) => ({ ...v, listingStatus: v.listingStatus ?? 'Approved' }))
-    )
-  );
+  const [vehicles, setVehicles] = useState<Vehicle[]>(() => {
+    const defaults = FEATURED_VEHICLES.map((v) => ({
+      ...v,
+      listingStatus: v.listingStatus ?? 'Approved',
+    }));
+    const saved = loadFromStorage<Vehicle[]>(STORAGE_KEYS.vehicles, []);
+    if (saved.length === 0) return defaults;
+    const savedIds = new Set(saved.map((v) => v.id));
+    const missingDefaults = defaults.filter((d) => !savedIds.has(d.id));
+    return [...saved, ...missingDefaults];
+  });
 
   const [shipments, setShipments] = useState<DeliveryShipment[]>(() =>
     loadFromStorage<DeliveryShipment[]>(STORAGE_KEYS.shipments, SAMPLE_SHIPMENTS)

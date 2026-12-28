@@ -201,7 +201,7 @@ export const SellVehiclePage: React.FC = () => {
                   onChange={(e) => setCategory(e.target.value as VehicleCategory)}
                   className="mt-1.5 h-12 w-full rounded-xl border border-[#032B22]/15 bg-[#FAFAF7] px-3 text-sm text-[#101614] outline-none dark:border-white/15 dark:bg-[#071410] dark:text-white"
                 >
-                  {['SUV', 'Sedan', 'Pickup', 'Luxury', 'Electric', 'Hybrid', 'Commercial'].map((c) => (
+                  {['SUV', 'Sedan', 'Hatchback', 'Coupe', 'Convertible', 'Pickup', 'Van', 'Truck', 'Luxury', 'Electric', 'Hybrid', 'Commercial'].map((c) => (
                     <option key={c} value={c}>{c}</option>
                   ))}
                 </select>

@@ -20,7 +20,19 @@ import { VehicleCategory } from '../types';
 import { useApp } from '../context/AppContext';
 
 const CATEGORIES: VehicleCategory[] = [
-  'All', 'SUV', 'Sedan', 'Pickup', 'Luxury', 'Electric', 'Hybrid', 'Commercial',
+  'All',
+  'SUV',
+  'Sedan',
+  'Hatchback',
+  'Coupe',
+  'Convertible',
+  'Pickup',
+  'Van',
+  'Truck',
+  'Electric',
+  'Hybrid',
+  'Luxury',
+  'Commercial',
 ];
 
 export const MarketplacePage: React.FC = () => {
