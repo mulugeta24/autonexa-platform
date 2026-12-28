@@ -3,16 +3,16 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --color-midnight-emerald: #032B22;
-  --color-royal-emerald: #065F46;
+  --color-midnight-emerald: #0A1613;
+  --color-royal-emerald: #057A55;
   --color-deep-forest: #064E3B;
-  --color-champagne-gold: #D4AF37;
-  --color-bright-gold: #F5C451;
-  --color-carbon-black: #101614;
-  --color-pearl-white: #FAFAF7;
+  --color-champagne-gold: #E2B857;
+  --color-bright-gold: #F6CF70;
+  --color-carbon-black: #0B0F0E;
+  --color-pearl-white: #FBFBF9;
   --color-pure-white: #FFFFFF;
-  --color-soft-platinum: #F1F5F4;
-  --color-titanium-gray: #64748B;
+  --color-soft-platinum: #F2F4F3;
+  --color-titanium-gray: #5B6663;
   --color-success-green: #10B981;
   --color-warning-amber: #F59E0B;
   --color-error-red: #DC2626;
@@ -73,7 +73,7 @@
 }
 
 .gold-shimmer-text {
-  background: linear-gradient(120deg, #D4AF37 0%, #F5C451 50%, #D4AF37 100%);
+  background: linear-gradient(115deg, #F6CF70 0%, #E2B857 45%, #F8DF95 75%, #C99A2E 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;

@@ -33,10 +33,10 @@ export const LogisticsSection: React.FC = () => {
   return (
     <section
       id="logistics"
-      className="relative overflow-hidden bg-[#032B22] py-24 text-white sm:py-28"
+      className="relative overflow-hidden bg-gradient-to-br from-[#080C0B] via-[#0B1613] to-[#070B0A] py-24 text-white sm:py-28"
     >
-      <div className="pointer-events-none absolute -right-40 top-10 h-96 w-96 rounded-full bg-[#D4AF37]/10 blur-3xl" />
-      <div className="pointer-events-none absolute -left-40 bottom-0 h-96 w-96 rounded-full bg-[#10B981]/10 blur-3xl" />
+      <div className="pointer-events-none absolute -right-40 top-10 h-96 w-96 rounded-full bg-[#E2B857]/12 blur-3xl" />
+      <div className="pointer-events-none absolute -left-40 bottom-0 h-96 w-96 rounded-full bg-[#057A55]/18 blur-3xl" />
 
       <div className="relative z-10 mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center">

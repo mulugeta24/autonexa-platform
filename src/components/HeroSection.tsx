@@ -23,7 +23,7 @@ export const HeroSection: React.FC = () => {
   return (
     <section
       id="hero"
-      className="relative min-h-[92vh] w-full overflow-hidden bg-[#032B22] pt-20 pb-36 sm:pb-40"
+      className="relative min-h-[92vh] w-full overflow-hidden bg-[#080C0B] pt-20 pb-36 sm:pb-40"
     >
       {/* Background Cinematic Carousel */}
       <AnimatePresence mode="wait">
@@ -40,9 +40,9 @@ export const HeroSection: React.FC = () => {
             alt={slide.vehicleName}
             className="h-full w-full object-cover object-center animate-slow-zoom"
           />
-          {/* Refined Editorial Emerald Overlay */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#032B22]/94 via-[#032B22]/68 to-[#032B22]/22" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#032B22] via-transparent to-[#032B22]/45" />
+          {/* Crisp Obsidian-Black Luxury Scrim — lets vehicle paint & highlights pop */}
+          <div className="absolute inset-0 bg-gradient-to-r from-[#070B0A]/90 via-[#070B0A]/52 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#070B0A]/95 via-transparent to-[#070B0A]/45" />
         </motion.div>
       </AnimatePresence>
 
@@ -80,7 +80,7 @@ export const HeroSection: React.FC = () => {
                   initial={{ y: '110%', opacity: 0 }}
                   animate={{ y: '0%', opacity: 1 }}
                   transition={{ duration: 0.82, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
-                  className="block text-[#D4AF37]"
+                  className="block gold-shimmer-text"
                 >
                   Driving Excellence.
                 </motion.span>

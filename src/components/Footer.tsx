@@ -6,7 +6,7 @@ export const Footer: React.FC = () => {
   const { t, lang, setLang } = useApp();
 
   return (
-    <footer className="bg-[#032B22] text-white border-t border-[#D4AF37]/20">
+    <footer className="bg-[#080C0B] text-white border-t border-[#E2B857]/20">
       <div className="mx-auto max-w-[1440px] px-4 py-16 sm:px-6 lg:px-10">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12">
           <div className="lg:col-span-4">
