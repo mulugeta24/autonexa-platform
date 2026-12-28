@@ -50,8 +50,9 @@ export const LogisticsSection: React.FC = () => {
               {t('deliveryTitle')}
             </h2>
             <p className="mt-4 max-w-xl text-base leading-relaxed text-white/75">
-              Coordinate single vehicle transfers or corporate fleet dispatches across Ethiopia using
-              enclosed carriers, flatbed haulers, condition photography, and digital proof of delivery.
+              Selling or buying across cities shouldn’t be risky. AutoNexa Logistics moves single cars
+              and corporate fleets safely from Addis Ababa and Modjo Dry Port to any major city —
+              backed by enclosed carriers, photo condition logs, and digital handover confirmation.
             </p>
 
             {/* 7-Stage Lifecycle */}
@@ -105,14 +106,14 @@ export const LogisticsSection: React.FC = () => {
               <div className="mb-5 flex items-center justify-between border-b border-white/10 pb-4">
                 <div>
                   <h3 className="font-display text-xl font-bold text-white">
-                    Instant Delivery Estimator
+                    Get an Instant Delivery Quote
                   </h3>
                   <p className="text-xs text-white/60">
-                    Illustrative demo rates — live GPS & dispatch APIs connect in Phase 5.
+                    Choose your route & carrier type — schedule pickup in under a minute.
                   </p>
                 </div>
-                <span className="rounded-full bg-[#F59E0B]/20 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-[#F5C451]">
-                  Demo Data
+                <span className="rounded-full bg-[#10B981]/20 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-[#10B981]">
+                  Live Dispatch
                 </span>
               </div>
 

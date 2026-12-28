@@ -207,21 +207,21 @@ export const EcosystemSections: React.FC = () => {
           >
             <div className="max-w-2xl">
               <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#F5C451]">
-                7-Step Verified Listing Workflow
+                Smart Selling · Direct Buyer Reach
               </span>
               <h3 className="mt-2 font-display text-2xl font-bold sm:text-3xl">
-                Ready to Sell Your Vehicle With Confidence?
+                Sell Your Car Faster — Zero Guesswork
               </h3>
               <p className="mt-2 text-sm text-white/75">
-                Submit vehicle details, condition photos, ownership documents, and pricing for review.
-                The interactive 7-step seller wizard launches in Phase 2.
+                List your vehicle with our guided 7-step workflow, reach verified buyers immediately,
+                and let AutoNexa handle inspection and nationwide delivery upon sale.
               </p>
             </div>
             <Link
               to="/sell"
               className="shrink-0 rounded-full bg-[#D4AF37] px-7 py-3.5 text-sm font-bold text-[#032B22] shadow-lg transition hover:bg-[#F5C451]"
             >
-              Start Selling Now
+              List Your Car Now
             </Link>
           </div>
         </div>

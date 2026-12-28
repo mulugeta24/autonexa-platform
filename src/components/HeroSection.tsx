@@ -124,8 +124,8 @@ export const HeroSection: React.FC = () => {
                 <MapPin className="h-3.5 w-3.5 text-[#D4AF37]" />
                 {slide.location}
               </span>
-              <span className="rounded-full border border-white/15 bg-white/5 px-2.5 py-0.5 text-[10.5px] uppercase tracking-wider text-white/75">
-                Phase 1 · Demo Preview
+              <span className="rounded-full border border-white/15 bg-white/5 px-2.5 py-0.5 text-[10.5px] uppercase tracking-wider text-white/80">
+                Buy · Sell · Deliver Nationwide
               </span>
             </div>
           </div>
@@ -143,7 +143,7 @@ export const HeroSection: React.FC = () => {
               >
                 <div className="flex items-center justify-between border-b border-white/10 pb-3">
                   <span className="text-[10.5px] font-semibold uppercase tracking-[0.18em] text-[#F5C451]">
-                    Spotlight Category
+                    Recommended Spotlight
                   </span>
                   <span className="text-[11px] text-white/55 tabular-nums">
                     0{current + 1} / 0{HERO_SLIDES.length}
