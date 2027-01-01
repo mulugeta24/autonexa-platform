@@ -34,7 +34,7 @@ export const EcosystemSections: React.FC = () => {
       {/* EV Discovery Spotlight */}
       <section id="ev-discovery" className="py-24 sm:py-28">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
-          <div className="overflow-hidden rounded-3xl border border-[#032B22]/10 bg-white shadow-sm dark:border-[#D4AF37]/20 dark:bg-[#0A1C17]">
+          <div className="overflow-hidden rounded-[28px] border border-[#0A1613]/8 bg-white shadow-[0_24px_60px_-20px_rgba(3,43,34,0.10)] dark:border-[#D4AF37]/20 dark:bg-[#0B1714]">
             <div className="grid grid-cols-1 lg:grid-cols-12">
               <div className="relative min-h-[300px] lg:col-span-6">
                 <img
@@ -89,7 +89,7 @@ export const EcosystemSections: React.FC = () => {
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
             {/* Enterprise Fleet Card */}
-            <div className="rounded-3xl border border-[#032B22]/10 bg-white p-8 sm:p-10 dark:border-white/10 dark:bg-[#0B1E18]">
+            <div className="luxury-card rounded-[28px] border border-[#0A1613]/8 bg-white p-8 shadow-sm hover:-translate-y-1 hover:shadow-xl sm:p-10 dark:border-white/10 dark:bg-[#0B1714]">
               <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#032B22] text-[#F5C451]">
                 <Layers className="h-6 w-6" />
               </span>
@@ -118,7 +118,7 @@ export const EcosystemSections: React.FC = () => {
             </div>
 
             {/* Verified Dealer Network Card */}
-            <div className="rounded-3xl border border-[#D4AF37]/30 bg-[#032B22] p-8 text-white sm:p-10">
+            <div className="luxury-card rounded-[28px] border border-[#D4AF37]/30 bg-gradient-to-br from-[#0A1613] via-[#062920] to-[#080C0B] p-8 text-white shadow-xl hover:-translate-y-1 sm:p-10">
               <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#D4AF37]/15 text-[#F5C451]">
                 <Building2 className="h-6 w-6" />
               </span>
@@ -183,7 +183,7 @@ export const EcosystemSections: React.FC = () => {
               return (
                 <div
                   key={item.title}
-                  className="rounded-2xl border border-[#032B22]/8 bg-white p-7 dark:border-white/10 dark:bg-[#0A1C17]"
+                  className="luxury-card rounded-2xl border border-[#0A1613]/8 bg-white p-7 hover:-translate-y-1 hover:border-[#D4AF37]/50 hover:shadow-lg dark:border-white/10 dark:bg-[#0B1714]"
                 >
                   <Icon className="h-6 w-6 text-[#D4AF37]" />
                   <h3 className="mt-4 font-display text-lg font-bold text-[#032B22] dark:text-white">
@@ -241,7 +241,7 @@ export const EcosystemSections: React.FC = () => {
             {INSIGHTS.map((post) => (
               <article
                 key={post.title}
-                className="flex flex-col rounded-2xl border border-[#032B22]/8 bg-white p-6 transition hover:border-[#D4AF37]/50 dark:border-white/10 dark:bg-[#0B1E18]"
+                className="luxury-card flex flex-col rounded-2xl border border-[#0A1613]/8 bg-white p-6 hover:-translate-y-1 hover:border-[#D4AF37]/50 hover:shadow-lg dark:border-white/10 dark:bg-[#0B1714]"
               >
                 <span className="text-[10.5px] font-bold uppercase tracking-wider text-[#065F46] dark:text-[#F5C451]">
                   {post.category}

@@ -48,7 +48,9 @@ export const SearchPanel: React.FC = () => {
       id="search-panel"
       className="relative z-20 mx-auto -mt-28 max-w-[1320px] px-4 sm:px-6 lg:px-10"
     >
-      <div className="glass-panel rounded-3xl p-4 shadow-[0_24px_60px_rgba(3,43,34,0.14)] sm:p-6">
+      <div className="glass-panel relative overflow-hidden rounded-[28px] p-5 sm:p-7">
+        {/* Subtle top champagne-gold hairline */}
+        <div className="pointer-events-none absolute inset-x-10 top-0 h-[2px] bg-gradient-to-r from-transparent via-[#D4AF37]/75 to-transparent" />
         {/* Tabs */}
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-[#032B22]/8 pb-4 dark:border-white/10">
           <div className="flex flex-wrap gap-2">

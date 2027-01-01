@@ -27,13 +27,16 @@
   html {
     scroll-behavior: smooth;
     font-family: var(--font-sans);
-    background-color: #FAFAF7;
-    color: #101614;
+    background-color: #F8FAF9;
+    color: #0B1411;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   html.dark {
-    background-color: #07110E;
-    color: #FAFAF7;
+    background-color: #060E0B;
+    color: #FBFBF9;
   }
 
   html[lang="am"] {
@@ -54,15 +57,39 @@
 }
 
 .glass-panel {
-  background: rgba(255, 255, 255, 0.90);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(3, 43, 34, 0.08);
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(10, 22, 19, 0.08);
+  box-shadow: 0 24px 64px -16px rgba(3, 43, 34, 0.14), 0 4px 16px rgba(3, 43, 34, 0.04);
 }
 
 .dark .glass-panel {
-  background: rgba(7, 20, 16, 0.86);
-  border: 1px solid rgba(212, 175, 55, 0.16);
+  background: rgba(9, 20, 16, 0.88);
+  border: 1px solid rgba(212, 175, 55, 0.22);
+  box-shadow: 0 28px 70px -16px rgba(0, 0, 0, 0.55);
+}
+
+.luxury-card {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.28s ease;
+}
+
+.luxury-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #D4AF37, transparent);
+  opacity: 0;
+  transition: opacity 0.28s ease;
+}
+
+.luxury-card:hover::before {
+  opacity: 1;
 }
 
 .glass-nav-dark {

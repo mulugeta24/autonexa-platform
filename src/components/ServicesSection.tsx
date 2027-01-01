@@ -35,7 +35,7 @@ export const ServicesSection: React.FC = () => {
   const { t } = useApp();
 
   return (
-    <section id="services" className="relative py-24 sm:py-28">
+    <section id="services" className="relative subtle-grid-bg py-24 sm:py-28">
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
         <div className="mb-12 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
@@ -82,7 +82,7 @@ export const ServicesSection: React.FC = () => {
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.4, delay: idx * 0.03 }}
                 onClick={handleClick}
-                className="group relative flex h-full flex-col rounded-2xl border border-[#032B22]/8 bg-white p-5 text-left transition-all duration-300 hover:-translate-y-1 hover:border-[#D4AF37]/60 hover:shadow-[0_16px_40px_rgba(3,43,34,0.08)] dark:border-white/10 dark:bg-[#0A1C17] dark:hover:border-[#D4AF37]/50"
+                className="luxury-card group flex h-full flex-col rounded-2xl border border-[#0A1613]/8 bg-white/95 p-5 text-left backdrop-blur-sm hover:-translate-y-1 hover:border-[#D4AF37]/60 hover:shadow-[0_18px_44px_rgba(3,43,34,0.09)] dark:border-white/10 dark:bg-[#0B1714]/95 dark:hover:border-[#D4AF37]/50"
               >
                 <div className="flex items-start justify-between">
                   <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#F1F5F4] text-[#065F46] transition-colors duration-300 group-hover:bg-[#032B22] group-hover:text-[#F5C451] dark:bg-[#D4AF37]/12 dark:text-[#F5C451]">

@@ -33,28 +33,33 @@ export const BrandSection: React.FC = () => {
           </p>
         </div>
 
-        <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 md:grid-cols-5">
+        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
           {BRANDS.map((brand) => (
             <button
               key={brand.id}
               type="button"
               onClick={() => handleSelectBrand(brand.name)}
-              className="group flex flex-col justify-between rounded-2xl border border-[#032B22]/8 bg-white p-5 text-left transition-all duration-300 hover:-translate-y-1 hover:border-[#D4AF37] hover:shadow-lg dark:border-white/10 dark:bg-[#0A1C17]"
+              className="luxury-card group flex flex-col justify-between rounded-2xl border border-[#0A1613]/8 bg-white p-5 text-left hover:-translate-y-1 hover:border-[#D4AF37]/75 hover:shadow-[0_18px_40px_rgba(3,43,34,0.08)] dark:border-white/10 dark:bg-[#0B1714]"
             >
               <div className="flex items-center justify-between">
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#032B22]/5 font-display text-sm font-extrabold text-[#032B22] transition group-hover:bg-[#032B22] group-hover:text-[#F5C451] dark:bg-white/10 dark:text-[#F5C451]">
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#032B22]/6 font-display text-sm font-extrabold tracking-tight text-[#032B22] transition-colors group-hover:bg-[#032B22] group-hover:text-[#F6CF70] dark:bg-white/10 dark:text-[#F6CF70]">
                   {brand.name.slice(0, 2).toUpperCase()}
                 </span>
-                <ArrowRight className="h-4 w-4 text-[#64748B]/40 transition group-hover:translate-x-0.5 group-hover:text-[#D4AF37]" />
+                <span className="rounded-full bg-[#F2F4F3] px-2 py-0.5 text-[10px] font-medium text-[#5B6663] dark:bg-white/8 dark:text-white/55">
+                  {brand.origin}
+                </span>
               </div>
               <div className="mt-4">
-                <h3 className="font-display text-base font-bold text-[#032B22] dark:text-white">
-                  {brand.name}
-                </h3>
-                <p className="mt-0.5 text-[11px] text-[#64748B] dark:text-white/55">
+                <div className="flex items-center justify-between gap-1">
+                  <h3 className="font-display text-[15px] font-bold text-[#0A1613] dark:text-white">
+                    {brand.name}
+                  </h3>
+                  <ArrowRight className="h-3.5 w-3.5 shrink-0 text-[#5B6663]/40 transition group-hover:translate-x-0.5 group-hover:text-[#D4AF37]" />
+                </div>
+                <p className="mt-0.5 text-[11px] text-[#5B6663] dark:text-white/55">
                   {brand.highlight}
                 </p>
-                <p className="mt-2 text-[11px] font-semibold text-[#065F46] tabular-nums dark:text-[#D4AF37]">
+                <p className="mt-2.5 text-[11px] font-semibold text-[#057A55] tabular-nums dark:text-[#E2B857]">
                   {brand.count} {t('sampleListings')}
                 </p>
               </div>
