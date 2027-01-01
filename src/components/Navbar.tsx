@@ -62,6 +62,7 @@ export const Navbar: React.FC = () => {
     { label: t('navBuy'), to: '/marketplace' },
     { label: t('navSell'), to: '/sell' },
     { label: t('navDelivery'), to: '/delivery' },
+    { label: 'Customer', to: '/customer' },
     { label: t('navDashboard'), to: '/dashboard' },
     { label: 'Admin', to: '/admin' },
   ];
