@@ -50,14 +50,20 @@ export const Navbar: React.FC = () => {
 
   const solidNav = scrolled || !isHome;
 
-  const navLinks = [
+  const navLinks: { label: string; to: string; isAdmin?: boolean }[] = [
     { label: t('navHome'), to: '/' },
     { label: t('navMarketplace'), to: '/marketplace' },
     { label: t('navSellShort'), to: '/sell' },
     { label: t('navDelivery'), to: '/delivery' },
-    { label: t('navCustomer'), to: '/customer' },
-    { label: t('navDashboard'), to: '/dashboard' },
-    { label: t('navAdmin'), to: '/admin', isAdmin: true },
+    ...(user?.role === 'customer' || user?.role === 'admin'
+      ? [{ label: t('navCustomer'), to: '/customer' }]
+      : []),
+    ...(user?.role === 'dealer' || user?.role === 'admin'
+      ? [{ label: t('navDashboard'), to: '/dashboard' }]
+      : []),
+    ...(user?.role === 'admin'
+      ? [{ label: t('navAdmin'), to: '/admin', isAdmin: true }]
+      : []),
   ];
 
   const iconBtnClass = solidNav
@@ -193,13 +199,15 @@ export const Navbar: React.FC = () => {
                     <p className="text-xs font-bold uppercase tracking-wider text-[#065F46] dark:text-[#D4AF37]">
                       {t('navActivityFeed')} ({notifications.length})
                     </p>
-                    <Link
-                      to="/admin"
-                      onClick={() => setNotifOpen(false)}
-                      className="text-[11px] font-semibold text-[#D4AF37] hover:underline"
-                    >
-                      {t('navAdmin')} →
-                    </Link>
+                    {user?.role === 'admin' && (
+                      <Link
+                        to="/admin"
+                        onClick={() => setNotifOpen(false)}
+                        className="text-[11px] font-semibold text-[#D4AF37] hover:underline"
+                      >
+                        {t('navAdmin')} →
+                      </Link>
+                    )}
                   </div>
                   <div className="max-h-72 space-y-2 overflow-y-auto text-xs">
                     {notifications.map((n) => (

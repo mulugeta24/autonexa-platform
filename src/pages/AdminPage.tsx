@@ -45,6 +45,7 @@ export const AdminPage: React.FC = () => {
   const {
     lang,
     user,
+    authenticateUser,
     loginAsSuperAdmin,
     users,
     registerUser,
@@ -75,6 +76,11 @@ export const AdminPage: React.FC = () => {
   const [userSearch, setUserSearch] = useState('');
   const [userRoleFilter, setUserRoleFilter] = useState<'all' | 'dealer' | 'customer' | 'admin'>('all');
   const [carSearch, setCarSearch] = useState('');
+
+  // Admin Login Form (when unauthenticated)
+  const [adminEmailInput, setAdminEmailInput] = useState('');
+  const [adminPassInput, setAdminPassInput] = useState('');
+  const [adminLoginError, setAdminLoginError] = useState('');
 
   // Quick Add User form
   const [showAddUser, setShowAddUser] = useState(false);
@@ -222,27 +228,62 @@ export const AdminPage: React.FC = () => {
   if (!isAdmin) {
     return (
       <div className="flex min-h-[82vh] items-center justify-center bg-[#F8FAF9] px-4 pt-28 pb-20 dark:bg-[#060E0B]">
-        <div className="max-w-md rounded-3xl border border-[#D4AF37]/30 bg-white p-8 text-center shadow-xl dark:bg-[#0B1714]">
+        <div className="w-full max-w-md rounded-3xl border border-[#D4AF37]/30 bg-white p-8 shadow-xl dark:bg-[#0B1714]">
           <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#032B22] text-[#F5C451]">
             <ShieldAlert className="h-7 w-7" />
           </span>
-          <h1 className="mt-5 font-display text-2xl font-bold text-[#032B22] dark:text-white">
-            Super Admin Console
+          <h1 className="mt-5 text-center font-display text-2xl font-bold text-[#032B22] dark:text-white">
+            Restricted Admin Portal
           </h1>
-          <p className="mt-2 text-sm text-[#64748B] dark:text-white/65">
-            This control center is restricted to Super Admin{' '}
-            <strong className="text-[#032B22] dark:text-[#F5C451]">{SUPER_ADMIN_ACCOUNT.name}</strong>.
+          <p className="mt-2 text-center text-xs text-[#64748B] dark:text-white/65">
+            Authorized administrator sign-in required to continue.
           </p>
-          <button
-            type="button"
-            onClick={loginAsSuperAdmin}
-            className="mt-6 w-full rounded-full bg-[#D4AF37] py-3 text-sm font-bold text-[#032B22] shadow-md transition hover:bg-[#F5C451]"
+          {adminLoginError && (
+            <div className="mt-4 rounded-xl bg-[#DC2626]/10 px-3.5 py-2 text-xs font-semibold text-[#DC2626]">
+              {adminLoginError}
+            </div>
+          )}
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              setAdminLoginError('');
+              const res = authenticateUser(adminEmailInput, adminPassInput);
+              if (!res.ok) {
+                setAdminLoginError(res.error ?? 'Invalid credentials.');
+                return;
+              }
+              if (res.role !== 'admin') {
+                setAdminLoginError('Access denied: administrator privileges required.');
+              }
+            }}
+            className="mt-5 space-y-3"
           >
-            Sign In as {SUPER_ADMIN_ACCOUNT.name}
-          </button>
+            <input
+              required
+              type="email"
+              value={adminEmailInput}
+              onChange={(e) => setAdminEmailInput(e.target.value)}
+              placeholder="Administrator email"
+              className="h-11 w-full rounded-xl border border-[#032B22]/15 bg-[#FAFAF7] px-4 text-sm outline-none focus:border-[#065F46] dark:border-white/15 dark:bg-[#071410] dark:text-white"
+            />
+            <input
+              required
+              type="password"
+              value={adminPassInput}
+              onChange={(e) => setAdminPassInput(e.target.value)}
+              placeholder="Password"
+              className="h-11 w-full rounded-xl border border-[#032B22]/15 bg-[#FAFAF7] px-4 text-sm outline-none focus:border-[#065F46] dark:border-white/15 dark:bg-[#071410] dark:text-white"
+            />
+            <button
+              type="submit"
+              className="h-11 w-full rounded-full bg-[#032B22] text-sm font-bold text-[#F5C451] transition hover:bg-[#065F46] hover:text-white"
+            >
+              Sign In to Admin Portal
+            </button>
+          </form>
           <Link
             to="/"
-            className="mt-3 block text-xs font-semibold text-[#065F46] hover:underline dark:text-[#F5C451]"
+            className="mt-4 block text-center text-xs font-semibold text-[#065F46] hover:underline dark:text-[#F5C451]"
           >
             Return to Homepage
           </Link>

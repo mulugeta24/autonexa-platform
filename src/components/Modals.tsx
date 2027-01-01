@@ -11,7 +11,7 @@ import {
   X,
 } from 'lucide-react';
 import { formatETB } from '../data/mockData';
-import { SUPER_ADMIN_ACCOUNT, useApp } from '../context/AppContext';
+import { useApp } from '../context/AppContext';
 
 export const Modals: React.FC = () => {
   const {
@@ -32,7 +32,6 @@ export const Modals: React.FC = () => {
     vehicles,
     registerUser,
     authenticateUser,
-    loginAsSuperAdmin,
     toasts,
     notify,
   } = useApp();
@@ -372,7 +371,7 @@ export const Modals: React.FC = () => {
               <p className="mt-1.5 text-xs text-[#64748B] dark:text-white/60">
                 {authModalMode === 'signup'
                   ? 'Register as a Car Seller (list & sell cars) or Buyer (compare & pay for cars).'
-                  : 'Sign in with your Seller, Buyer, or Super Admin account.'}
+                  : 'Sign in to access your personal AutoNexa portal.'}
               </p>
               {authError && (
                 <div className="mt-3 rounded-xl bg-[#DC2626]/10 px-3.5 py-2 text-xs font-semibold text-[#DC2626]">
@@ -474,17 +473,6 @@ export const Modals: React.FC = () => {
                   {authModalMode === 'signin' ? 'Sign In' : `Register as ${authRole === 'dealer' ? 'Seller' : 'Buyer'}`}
                 </button>
               </form>
-              <button
-                type="button"
-                onClick={() => {
-                  loginAsSuperAdmin();
-                  setAuthModalMode(null);
-                }}
-                className="mt-3 flex h-10 w-full items-center justify-center gap-1.5 rounded-xl border border-[#D4AF37]/40 bg-[#D4AF37]/10 text-xs font-bold text-[#032B22] transition hover:bg-[#D4AF37]/20 dark:text-[#F5C451]"
-              >
-                <ShieldCheck className="h-3.5 w-3.5 text-[#D4AF37]" />
-                Super Admin Quick Access ({SUPER_ADMIN_ACCOUNT.name})
-              </button>
               <p className="mt-4 text-center text-xs text-[#64748B]">
                 {authModalMode === 'signin' ? "Don't have an account? " : 'Already have an account? '}
                 <button
