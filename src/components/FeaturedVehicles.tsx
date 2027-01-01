@@ -224,9 +224,20 @@ export const FeaturedVehicles: React.FC = () => {
 
                     {/* Top Left Category/Condition Pill */}
                     <div className="absolute left-3 top-3 flex gap-1.5">
-                      <span className="rounded-full bg-[#0A1613]/80 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-[#F6CF70] backdrop-blur-md">
-                        {vehicle.condition}
-                      </span>
+                      {vehicle.listingStatus === 'Sold' ? (
+                        <span className="rounded-full bg-[#DC2626] px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-white shadow">
+                          SOLD
+                        </span>
+                      ) : (
+                        <span className="rounded-full bg-[#0A1613]/80 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-[#F6CF70] backdrop-blur-md">
+                          {vehicle.condition}
+                        </span>
+                      )}
+                      {vehicle.isUserSubmitted && vehicle.listingStatus !== 'Sold' && (
+                        <span className="rounded-full bg-[#D4AF37] px-2 py-1 text-[10px] font-bold uppercase text-[#032B22]">
+                          New
+                        </span>
+                      )}
                       {vehicle.fuelType === 'Electric' && (
                         <span className="rounded-full bg-[#10B981] px-2 py-1 text-[10px] font-bold uppercase text-white">
                           EV

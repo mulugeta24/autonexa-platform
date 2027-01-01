@@ -18,6 +18,7 @@ import { VehicleDetailPage } from './pages/VehicleDetailPage';
 import { SellVehiclePage } from './pages/SellVehiclePage';
 import { DeliveryPage } from './pages/DeliveryPage';
 import { DashboardPage } from './pages/DashboardPage';
+import { AdminPage } from './pages/AdminPage';
 
 const ScrollToTop: React.FC = () => {
   const { pathname } = useLocation();
@@ -56,6 +57,7 @@ export const App: React.FC = () => {
                 <Route path="/sell" element={<SellVehiclePage />} />
                 <Route path="/delivery" element={<DeliveryPage />} />
                 <Route path="/dashboard" element={<DashboardPage />} />
+                <Route path="/admin" element={<AdminPage />} />
                 <Route path="*" element={<HomePage />} />
               </Routes>
             </main>

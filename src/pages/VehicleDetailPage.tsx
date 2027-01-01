@@ -76,14 +76,18 @@ export const VehicleDetailPage: React.FC = () => {
 
   const handleOrder = (e: React.FormEvent) => {
     e.preventDefault();
+    const isBankTransfer = paymentMethod === 'Bank Transfer';
     createOrder({
       vehicleId: vehicle.id,
       vehicleName: vehicle.name,
       vehicleImage: vehicle.image,
       priceETB: vehicle.priceETB,
-      buyerName: buyerName.trim() || 'Guest Buyer',
+      buyerName: buyerName.trim() || user?.name || 'Guest Buyer',
+      buyerEmail: user?.email,
+      sellerName: vehicle.dealerName,
       phone: phone.trim(),
       paymentMethod,
+      paymentStatus: isBankTransfer ? 'Pending Verification' : 'Paid (Sandbox)',
     });
     navigate('/dashboard');
   };
@@ -260,7 +264,7 @@ export const VehicleDetailPage: React.FC = () => {
                         : 'text-[#64748B] hover:text-[#032B22]'
                     }`}
                   >
-                    Buy Request
+                    Pay & Buy
                   </button>
                   <button
                     type="button"
@@ -288,41 +292,65 @@ export const VehicleDetailPage: React.FC = () => {
 
                 {activeTab === 'order' && (
                   <form onSubmit={handleOrder} className="mt-5 space-y-3">
-                    <input
-                      required
-                      type="text"
-                      value={buyerName}
-                      onChange={(e) => setBuyerName(e.target.value)}
-                      placeholder="Your Full Name"
-                      className="h-11 w-full rounded-xl border border-[#032B22]/15 bg-[#FAFAF7] px-4 text-sm outline-none dark:border-white/15 dark:bg-[#071410] dark:text-white"
-                    />
-                    <input
-                      required
-                      type="tel"
-                      value={phone}
-                      onChange={(e) => setPhone(e.target.value)}
-                      placeholder="+251 9..."
-                      className="h-11 w-full rounded-xl border border-[#032B22]/15 bg-[#FAFAF7] px-4 text-sm outline-none dark:border-white/15 dark:bg-[#071410] dark:text-white"
-                    />
-                    <select
-                      value={paymentMethod}
-                      onChange={(e) => setPaymentMethod(e.target.value as PurchaseOrder['paymentMethod'])}
-                      className="h-11 w-full rounded-xl border border-[#032B22]/15 bg-[#FAFAF7] px-3 text-sm outline-none dark:border-white/15 dark:bg-[#071410] dark:text-white"
-                    >
-                      <option>Chapa (Sandbox)</option>
-                      <option>Telebirr (Sandbox)</option>
-                      <option>CBE Birr (Sandbox)</option>
-                      <option>Bank Transfer</option>
-                    </select>
-                    <button
-                      type="submit"
-                      className="w-full rounded-xl bg-[#032B22] py-3.5 text-sm font-bold text-[#F5C451] transition hover:bg-[#065F46] hover:text-white"
-                    >
-                      Submit Purchase Request
-                    </button>
-                    <p className="text-center text-[11px] text-[#64748B]">
-                      Creates a real live order tracked in your Dashboard.
-                    </p>
+                    {vehicle.listingStatus === 'Sold' ? (
+                      <div className="rounded-2xl border border-[#D4AF37]/30 bg-[#032B22] p-4 text-center text-white">
+                        <p className="text-sm font-bold text-[#F5C451]">This vehicle has been sold</p>
+                        <p className="mt-1 text-xs text-white/75">
+                          Browse similar available cars in the Marketplace.
+                        </p>
+                      </div>
+                    ) : (
+                      <>
+                        <div className="rounded-xl bg-[#F1F5F4] p-3 text-xs dark:bg-white/5">
+                          <div className="flex items-center justify-between">
+                            <span className="text-[#64748B]">Total Payable</span>
+                            <strong className="font-display text-sm text-[#032B22] tabular-nums dark:text-[#F5C451]">
+                              {formatETB(vehicle.priceETB, lang)}
+                            </strong>
+                          </div>
+                          <p className="mt-1 text-[11px] text-[#64748B]">
+                            Seller: <strong className="text-[#032B22] dark:text-white">{vehicle.dealerName}</strong>
+                          </p>
+                        </div>
+                        <input
+                          required
+                          type="text"
+                          value={buyerName}
+                          onChange={(e) => setBuyerName(e.target.value)}
+                          placeholder="Buyer Full Name"
+                          className="h-11 w-full rounded-xl border border-[#032B22]/15 bg-[#FAFAF7] px-4 text-sm outline-none dark:border-white/15 dark:bg-[#071410] dark:text-white"
+                        />
+                        <input
+                          required
+                          type="tel"
+                          value={phone}
+                          onChange={(e) => setPhone(e.target.value)}
+                          placeholder="+251 9..."
+                          className="h-11 w-full rounded-xl border border-[#032B22]/15 bg-[#FAFAF7] px-4 text-sm outline-none dark:border-white/15 dark:bg-[#071410] dark:text-white"
+                        />
+                        <select
+                          value={paymentMethod}
+                          onChange={(e) => setPaymentMethod(e.target.value as PurchaseOrder['paymentMethod'])}
+                          className="h-11 w-full rounded-xl border border-[#032B22]/15 bg-[#FAFAF7] px-3 text-sm outline-none dark:border-white/15 dark:bg-[#071410] dark:text-white"
+                        >
+                          <option>Chapa (Sandbox)</option>
+                          <option>Telebirr (Sandbox)</option>
+                          <option>CBE Birr (Sandbox)</option>
+                          <option>Bank Transfer</option>
+                        </select>
+                        <button
+                          type="submit"
+                          className="w-full rounded-xl bg-[#D4AF37] py-3.5 text-sm font-bold text-[#032B22] shadow-md transition hover:bg-[#F5C451]"
+                        >
+                          {paymentMethod === 'Bank Transfer'
+                            ? 'Submit Transfer Reference'
+                            : `Pay ${formatETB(vehicle.priceETB, lang)} (Sandbox)`}
+                        </button>
+                        <p className="text-center text-[11px] text-[#64748B]">
+                          Sandbox checkout · Receipt & order appear instantly in Dashboard & Super Admin.
+                        </p>
+                      </>
+                    )}
                   </form>
                 )}
 

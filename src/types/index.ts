@@ -2,6 +2,18 @@ export type Language = 'en' | 'am';
 
 export type UserRole = 'customer' | 'dealer' | 'admin';
 
+export interface RegisteredUser {
+  id: string;
+  name: string;
+  email: string;
+  phone: string;
+  password: string; // Demo localStorage only; production backend must use Argon2id/bcrypt
+  role: UserRole;
+  verified: boolean;
+  status: 'Active' | 'Suspended';
+  createdAt: string;
+}
+
 export type VehicleCategory =
   | 'All'
   | 'SUV'
@@ -33,6 +45,9 @@ export interface Vehicle {
   image: string;
   dealerName: string;
   dealerVerified: boolean;
+  sellerId?: string;
+  sellerEmail?: string;
+  sellerPhone?: string;
   inspectionStatus: '150-Point Passed' | 'Inspection Pending' | 'Verified New';
   inspectionScore: number;
   engine: string;
@@ -44,7 +59,7 @@ export interface Vehicle {
   deliveryAvailable: boolean;
   featured?: boolean;
   isNewListing?: boolean;
-  listingStatus?: 'Approved' | 'Pending Review' | 'Sold';
+  listingStatus?: 'Approved' | 'Pending Review' | 'Rejected' | 'Sold';
   isUserSubmitted?: boolean;
   description: string;
   safetyFeatures: string[];
@@ -99,8 +114,12 @@ export interface PurchaseOrder {
   vehicleImage: string;
   priceETB: number;
   buyerName: string;
+  buyerEmail?: string;
+  sellerName?: string;
   phone: string;
   paymentMethod: 'Chapa (Sandbox)' | 'Telebirr (Sandbox)' | 'CBE Birr (Sandbox)' | 'Bank Transfer';
+  paymentStatus: 'Paid (Sandbox)' | 'Pending Verification' | 'Refunded';
+  transactionRef: string;
   status: 'Pending Review' | 'Confirmed' | 'Cancelled';
   createdAt: string;
 }
@@ -118,8 +137,10 @@ export interface TestDriveBooking {
 }
 
 export interface UserSession {
+  id?: string;
   name: string;
   email: string;
   role: UserRole;
   phone?: string;
+  isSuperAdmin?: boolean;
 }

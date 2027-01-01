@@ -11,7 +11,7 @@ import {
   X,
 } from 'lucide-react';
 import { formatETB } from '../data/mockData';
-import { useApp } from '../context/AppContext';
+import { SUPER_ADMIN_ACCOUNT, useApp } from '../context/AppContext';
 
 export const Modals: React.FC = () => {
   const {
@@ -30,7 +30,9 @@ export const Modals: React.FC = () => {
     demoModalOpen,
     setDemoModalOpen,
     vehicles,
-    login,
+    registerUser,
+    authenticateUser,
+    loginAsSuperAdmin,
     toasts,
     notify,
   } = useApp();
@@ -39,7 +41,10 @@ export const Modals: React.FC = () => {
   const [months, setMonths] = useState(48);
   const [authName, setAuthName] = useState('');
   const [authEmail, setAuthEmail] = useState('');
-  const [authRole, setAuthRole] = useState<'customer' | 'dealer' | 'admin'>('customer');
+  const [authPhone, setAuthPhone] = useState('+251 ');
+  const [authPassword, setAuthPassword] = useState('');
+  const [authRole, setAuthRole] = useState<'customer' | 'dealer'>('customer');
+  const [authError, setAuthError] = useState('');
 
   const comparedVehicles = vehicles.filter((v) => compareIds.includes(v.id));
 
@@ -365,29 +370,86 @@ export const Modals: React.FC = () => {
                 </button>
               </div>
               <p className="mt-1.5 text-xs text-[#64748B] dark:text-white/60">
-                Phase 1 UI preview. Real authentication & RBAC connect to the backend API in Phase 3.
+                {authModalMode === 'signup'
+                  ? 'Register as a Car Seller (list & sell cars) or Buyer (compare & pay for cars).'
+                  : 'Sign in with your Seller, Buyer, or Super Admin account.'}
               </p>
+              {authError && (
+                <div className="mt-3 rounded-xl bg-[#DC2626]/10 px-3.5 py-2 text-xs font-semibold text-[#DC2626]">
+                  {authError}
+                </div>
+              )}
               <form
                 onSubmit={(e) => {
                   e.preventDefault();
-                  login({
-                    name: authName.trim() || authEmail.split('@')[0] || 'AutoNexa User',
-                    email: authEmail.trim() || 'user@autonexa.et',
-                    role: authRole,
-                  });
-                  setAuthModalMode(null);
+                  setAuthError('');
+                  if (authModalMode === 'signup') {
+                    const res = registerUser({
+                      name: authName,
+                      email: authEmail,
+                      phone: authPhone,
+                      password: authPassword,
+                      role: authRole,
+                    });
+                    if (!res.ok) {
+                      setAuthError(res.error ?? 'Registration failed.');
+                      return;
+                    }
+                    setAuthModalMode(null);
+                  } else {
+                    const res = authenticateUser(authEmail, authPassword);
+                    if (!res.ok) {
+                      setAuthError(res.error ?? 'Sign in failed.');
+                      return;
+                    }
+                    setAuthModalMode(null);
+                  }
                 }}
-                className="mt-5 space-y-3.5"
+                className="mt-4 space-y-3"
               >
                 {authModalMode === 'signup' && (
-                  <input
-                    required
-                    type="text"
-                    value={authName}
-                    onChange={(e) => setAuthName(e.target.value)}
-                    placeholder="Full Name"
-                    className="h-11 w-full rounded-xl border border-[#032B22]/15 bg-[#FAFAF7] px-4 text-sm outline-none focus:border-[#065F46] dark:border-white/15 dark:bg-[#071410] dark:text-white"
-                  />
+                  <>
+                    <div className="grid grid-cols-2 gap-2 rounded-xl bg-[#F1F5F4] p-1 dark:bg-white/5">
+                      <button
+                        type="button"
+                        onClick={() => setAuthRole('customer')}
+                        className={`rounded-lg py-2 text-xs font-bold transition ${
+                          authRole === 'customer'
+                            ? 'bg-[#032B22] text-[#F5C451]'
+                            : 'text-[#64748B]'
+                        }`}
+                      >
+                        Car Buyer
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setAuthRole('dealer')}
+                        className={`rounded-lg py-2 text-xs font-bold transition ${
+                          authRole === 'dealer'
+                            ? 'bg-[#032B22] text-[#F5C451]'
+                            : 'text-[#64748B]'
+                        }`}
+                      >
+                        Car Seller
+                      </button>
+                    </div>
+                    <input
+                      required
+                      type="text"
+                      value={authName}
+                      onChange={(e) => setAuthName(e.target.value)}
+                      placeholder="Full Name or Dealership Name"
+                      className="h-11 w-full rounded-xl border border-[#032B22]/15 bg-[#FAFAF7] px-4 text-sm outline-none focus:border-[#065F46] dark:border-white/15 dark:bg-[#071410] dark:text-white"
+                    />
+                    <input
+                      required
+                      type="tel"
+                      value={authPhone}
+                      onChange={(e) => setAuthPhone(e.target.value)}
+                      placeholder="+251 9..."
+                      className="h-11 w-full rounded-xl border border-[#032B22]/15 bg-[#FAFAF7] px-4 text-sm outline-none focus:border-[#065F46] dark:border-white/15 dark:bg-[#071410] dark:text-white"
+                    />
+                  </>
                 )}
                 <input
                   required
@@ -400,25 +462,29 @@ export const Modals: React.FC = () => {
                 <input
                   required
                   type="password"
+                  value={authPassword}
+                  onChange={(e) => setAuthPassword(e.target.value)}
                   placeholder="Password"
                   className="h-11 w-full rounded-xl border border-[#032B22]/15 bg-[#FAFAF7] px-4 text-sm outline-none focus:border-[#065F46] dark:border-white/15 dark:bg-[#071410] dark:text-white"
                 />
-                <select
-                  value={authRole}
-                  onChange={(e) => setAuthRole(e.target.value as 'customer' | 'dealer' | 'admin')}
-                  className="h-11 w-full rounded-xl border border-[#032B22]/15 bg-[#FAFAF7] px-3 text-sm outline-none dark:border-white/15 dark:bg-[#071410] dark:text-white"
-                >
-                  <option value="customer">Customer Account</option>
-                  <option value="dealer">Verified Dealer Account</option>
-                  <option value="admin">Enterprise Admin Account</option>
-                </select>
                 <button
                   type="submit"
                   className="h-11 w-full rounded-xl bg-[#032B22] text-sm font-semibold text-[#F5C451] hover:bg-[#065F46] hover:text-white"
                 >
-                  {authModalMode === 'signin' ? 'Sign In' : 'Create Account'}
+                  {authModalMode === 'signin' ? 'Sign In' : `Register as ${authRole === 'dealer' ? 'Seller' : 'Buyer'}`}
                 </button>
               </form>
+              <button
+                type="button"
+                onClick={() => {
+                  loginAsSuperAdmin();
+                  setAuthModalMode(null);
+                }}
+                className="mt-3 flex h-10 w-full items-center justify-center gap-1.5 rounded-xl border border-[#D4AF37]/40 bg-[#D4AF37]/10 text-xs font-bold text-[#032B22] transition hover:bg-[#D4AF37]/20 dark:text-[#F5C451]"
+              >
+                <ShieldCheck className="h-3.5 w-3.5 text-[#D4AF37]" />
+                Super Admin Quick Access ({SUPER_ADMIN_ACCOUNT.name})
+              </button>
               <p className="mt-4 text-center text-xs text-[#64748B]">
                 {authModalMode === 'signin' ? "Don't have an account? " : 'Already have an account? '}
                 <button

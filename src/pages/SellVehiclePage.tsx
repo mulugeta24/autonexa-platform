@@ -32,7 +32,7 @@ const STEPS = [
 
 export const SellVehiclePage: React.FC = () => {
   const navigate = useNavigate();
-  const { addVehicle, user, lang, notify } = useApp();
+  const { addVehicle, user, lang, notify, setAuthModalMode } = useApp();
   const [step, setStep] = useState(0);
 
   const [brand, setBrand] = useState('Toyota');
@@ -92,8 +92,11 @@ export const SellVehiclePage: React.FC = () => {
       priceETB,
       category: [category],
       image,
-      dealerName: sellerName.trim() || 'Private Seller',
-      dealerVerified: false,
+      dealerName: sellerName.trim() || user?.name || 'Private Seller',
+      dealerVerified: user?.role === 'admin' || user?.role === 'dealer',
+      sellerId: user?.id,
+      sellerEmail: user?.email,
+      sellerPhone: sellerPhone.trim(),
       inspectionStatus: 'Inspection Pending',
       inspectionScore: 90,
       engine,
@@ -106,14 +109,14 @@ export const SellVehiclePage: React.FC = () => {
       featured: true,
       isNewListing: true,
       isUserSubmitted: true,
-      listingStatus: 'Pending Review',
+      listingStatus: 'Approved',
       description,
       safetyFeatures: ['Dual Front Airbags', 'ABS Braking', 'Stability Control'],
       interiorFeatures: ['Air Conditioning', 'Touchscreen Infotainment', 'Power Windows'],
     };
 
     addVehicle(newVehicle);
-    navigate(`/vehicle/${newVehicle.id}`);
+    navigate('/');
   };
 
   return (
@@ -127,8 +130,29 @@ export const SellVehiclePage: React.FC = () => {
             Sell Your Vehicle on AutoNexa
           </h1>
           <p className="mt-2 text-sm text-[#64748B]">
-            Submitting adds your listing live to the Marketplace & Dashboard immediately.
+            Add your car photo, description, specs, and price — it displays immediately on the Main Page!
           </p>
+          {!user && (
+            <div className="mx-auto mt-4 inline-flex flex-wrap items-center justify-center gap-3 rounded-2xl border border-[#D4AF37]/30 bg-[#D4AF37]/10 px-5 py-2.5 text-xs">
+              <span className="font-medium text-[#032B22] dark:text-[#FAFAF7]">
+                Signing in links this car directly to your Seller account.
+              </span>
+              <button
+                type="button"
+                onClick={() => setAuthModalMode('signup')}
+                className="rounded-full bg-[#032B22] px-3.5 py-1 font-bold text-[#F5C451]"
+              >
+                Register as Seller
+              </button>
+              <button
+                type="button"
+                onClick={() => setAuthModalMode('signin')}
+                className="font-bold text-[#065F46] hover:underline dark:text-[#F5C451]"
+              >
+                Sign In
+              </button>
+            </div>
+          )}
         </div>
 
         {/* Progress Bar */}

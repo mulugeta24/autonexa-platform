@@ -63,6 +63,7 @@ export const Navbar: React.FC = () => {
     { label: t('navSell'), to: '/sell' },
     { label: t('navDelivery'), to: '/delivery' },
     { label: t('navDashboard'), to: '/dashboard' },
+    { label: 'Admin', to: '/admin' },
   ];
 
   const megaServices = [
