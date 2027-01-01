@@ -50,7 +50,9 @@ export const FeaturedVehicles: React.FC = () => {
     setSearchFilters,
   } = useApp();
 
-  const [selectedCategory, setSelectedCategory] = useState<VehicleCategory>('All');
+  const selectedCategory = (searchFilters.category as VehicleCategory) || 'All';
+  const setSelectedCategory = (cat: VehicleCategory) =>
+    setSearchFilters((prev) => ({ ...prev, category: cat }));
   const [sortBy, setSortBy] = useState<'featured' | 'newest' | 'price-asc' | 'price-desc'>('featured');
 
   const categoryCounts = useMemo(() => {

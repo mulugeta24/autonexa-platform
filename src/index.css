@@ -125,8 +125,29 @@
   animation: slowZoom 14s ease-out forwards;
 }
 
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.smart-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 42s linear infinite;
+}
+
+.smart-marquee-paused,
+.smart-marquee-viewport:hover .smart-marquee-track {
+  animation-play-state: paused;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .animate-slow-zoom {
+  .animate-slow-zoom,
+  .smart-marquee-track {
     animation: none;
   }
   html {

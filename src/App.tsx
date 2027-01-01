@@ -5,6 +5,7 @@ import { AppProvider } from './context/AppContext';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { SearchPanel } from './components/SearchPanel';
+import { SmartCarTypeScroller } from './components/SmartCarTypeScroller';
 import { ServicesSection } from './components/ServicesSection';
 import { FeaturedVehicles } from './components/FeaturedVehicles';
 import { BrandSection } from './components/BrandSection';
@@ -30,6 +31,7 @@ const HomePage: React.FC = () => (
   <>
     <HeroSection />
     <SearchPanel />
+    <SmartCarTypeScroller />
     <ServicesSection />
     <FeaturedVehicles />
     <BrandSection />

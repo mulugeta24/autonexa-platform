@@ -73,6 +73,14 @@ export const TRANSLATIONS: Record<Language, Record<string, string>> = {
     trackBtn: 'Track Shipment',
     demoProgress: 'Demo Progress',
 
+    // Smart Car Type Scroller
+    smartTypesEyebrow: 'LIVE SMART CATEGORIES',
+    smartTypesTitle: 'Move Through Every Vehicle Type',
+    smartTypesPause: 'Pause',
+    smartTypesPlay: 'Auto-Move',
+    smartTypesFrom: 'From',
+    smartTypesExplore: 'Explore now',
+
     // Services
     servicesEyebrow: 'END-TO-END MOBILITY',
     servicesTitle: 'Everything You Need to Buy, Sell & Deliver',
@@ -271,6 +279,14 @@ export const TRANSLATIONS: Record<Language, Record<string, string>> = {
     trackPlaceholder: 'የመከታተያ ቁጥር ያስገቡ (ለምሳሌ፡ ANX-DEL-2026-4812)',
     trackBtn: 'ጭነት ይከታተሉ',
     demoProgress: 'የጉዞ ሂደት',
+
+    // Smart Car Type Scroller
+    smartTypesEyebrow: 'ብልህ የተሽከርካሪ ምድቦች',
+    smartTypesTitle: 'ሁሉንም የተሽከርካሪ ዓይነቶች በተንቀሳቃሽ እይታ ያስሱ',
+    smartTypesPause: 'አቁም',
+    smartTypesPlay: 'ራስ-ሰር እንቅስቃሴ',
+    smartTypesFrom: 'ከ',
+    smartTypesExplore: 'አሁን ያስሱ',
 
     // Services
     servicesEyebrow: 'የተሟላ የመንቀሳቀስ አገልግሎት',
