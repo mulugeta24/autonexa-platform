@@ -84,26 +84,37 @@ export const HeroSection: React.FC = () => {
           style={{ x: parallaxX, y: parallaxY }}
           className="absolute -inset-6 will-change-transform"
         >
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={slide.id}
-              initial={{ opacity: 0.18, scale: 1.08, x: 24 }}
-              animate={{ opacity: 1, scale: 1.0, x: -16 }}
-              exit={{ opacity: 0, scale: 1.03, x: -32 }}
-              transition={{
-                opacity: { duration: 0.9, ease: LUXURY_EASE },
-                scale: { duration: SLIDE_DURATION_MS / 1000, ease: 'easeOut' },
-                x: { duration: SLIDE_DURATION_MS / 1000, ease: 'linear' },
-              }}
-              className="absolute inset-0"
-            >
-              <img
-                src={slide.image}
-                alt={slide.vehicleName}
-                className="h-full w-full object-cover object-right sm:object-center lg:object-[72%_center]"
-              />
-            </motion.div>
-          </AnimatePresence>
+          {HERO_SLIDES.map((s, idx) => {
+            const isActive = idx === current;
+            return (
+              <motion.div
+                key={s.id}
+                aria-hidden={!isActive}
+                initial={false}
+                animate={
+                  isActive
+                    ? { opacity: 1, scale: 1.0, x: -16 }
+                    : { opacity: 0, scale: 1.06, x: 20 }
+                }
+                transition={{
+                  opacity: { duration: 1.0, ease: LUXURY_EASE },
+                  scale: { duration: SLIDE_DURATION_MS / 1000, ease: 'easeOut' },
+                  x: { duration: SLIDE_DURATION_MS / 1000, ease: 'linear' },
+                }}
+                style={{ zIndex: isActive ? 2 : 1 }}
+                className="absolute inset-0 pointer-events-none"
+              >
+                <img
+                  src={s.image}
+                  alt={s.vehicleName}
+                  loading="eager"
+                  decoding="async"
+                  fetchPriority={idx === 0 ? 'high' : 'auto'}
+                  className="h-full w-full object-cover object-right sm:object-center lg:object-[72%_center]"
+                />
+              </motion.div>
+            );
+          })}
         </motion.div>
       </motion.div>
 
