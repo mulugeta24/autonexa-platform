@@ -5,12 +5,19 @@ import { BRANDS, ETHIOPIAN_LOCATIONS, formatETB } from '../data/mockData';
 import { useApp } from '../context/AppContext';
 import { Vehicle, VehicleCategory } from '../types';
 
-const PRESET_IMAGES = [
-  { label: 'Luxury SUV', url: '/images/car-landcruiser.jpg' },
-  { label: 'Executive Crossover', url: '/images/car-mercedes-gle.jpg' },
-  { label: 'Electric Sedan', url: '/images/car-byd-han.jpg' },
-  { label: 'Double-Cab Pickup', url: '/images/car-hilux.jpg' },
-  { label: 'Hybrid SUV', url: '/images/car-lexus-rx.jpg' },
+const PRESET_IMAGES: { label: string; category: VehicleCategory; url: string }[] = [
+  { label: 'SUV', category: 'SUV', url: '/images/car-landcruiser.jpg' },
+  { label: 'Sedan', category: 'Sedan', url: '/images/car-byd-han.jpg' },
+  { label: 'Hatchback', category: 'Hatchback', url: '/images/hero-ev.jpg' },
+  { label: 'Coupe', category: 'Coupe', url: '/images/car-mercedes-gle.jpg' },
+  { label: 'Convertible', category: 'Convertible', url: '/images/car-byd-han.jpg' },
+  { label: 'Pickup', category: 'Pickup', url: '/images/car-hilux.jpg' },
+  { label: 'Van & Minibus', category: 'Van', url: '/images/car-landcruiser.jpg' },
+  { label: 'Truck', category: 'Truck', url: '/images/car-hilux.jpg' },
+  { label: 'Luxury', category: 'Luxury', url: '/images/hero-suv.jpg' },
+  { label: 'Electric (EV)', category: 'Electric', url: '/images/hero-ev.jpg' },
+  { label: 'Hybrid', category: 'Hybrid', url: '/images/car-lexus-rx.jpg' },
+  { label: 'Commercial', category: 'Commercial', url: '/images/car-hilux.jpg' },
 ];
 
 const STEPS = [
@@ -198,7 +205,14 @@ export const SellVehiclePage: React.FC = () => {
                 Body Category
                 <select
                   value={category}
-                  onChange={(e) => setCategory(e.target.value as VehicleCategory)}
+                  onChange={(e) => {
+                    const nextCat = e.target.value as VehicleCategory;
+                    setCategory(nextCat);
+                    const match = PRESET_IMAGES.find((p) => p.category === nextCat);
+                    if (match && !image.startsWith('data:')) {
+                      setImage(match.url);
+                    }
+                  }}
                   className="mt-1.5 h-12 w-full rounded-xl border border-[#032B22]/15 bg-[#FAFAF7] px-3 text-sm text-[#101614] outline-none dark:border-white/15 dark:bg-[#071410] dark:text-white"
                 >
                   {['SUV', 'Sedan', 'Hatchback', 'Coupe', 'Convertible', 'Pickup', 'Van', 'Truck', 'Luxury', 'Electric', 'Hybrid', 'Commercial'].map((c) => (
@@ -327,20 +341,43 @@ export const SellVehiclePage: React.FC = () => {
                 <input type="file" accept="image/*" onChange={handleFileUpload} className="hidden" />
               </label>
               <div>
-                <p className="mb-2 text-xs font-semibold text-[#64748B]">Or pick a showroom sample image:</p>
-                <div className="grid grid-cols-5 gap-2">
-                  {PRESET_IMAGES.map((p) => (
-                    <button
-                      key={p.url}
-                      type="button"
-                      onClick={() => setImage(p.url)}
-                      className={`overflow-hidden rounded-xl border-2 transition ${
-                        image === p.url ? 'border-[#D4AF37]' : 'border-transparent opacity-70 hover:opacity-100'
-                      }`}
-                    >
-                      <img src={p.url} alt={p.label} className="h-14 w-full object-cover" />
-                    </button>
-                  ))}
+                <p className="mb-3 text-xs font-semibold text-[#64748B] dark:text-white/70">
+                  Or pick a showroom sample image (all {PRESET_IMAGES.length} vehicle types):
+                </p>
+                <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
+                  {PRESET_IMAGES.map((p) => {
+                    const isSelected = image === p.url && category === p.category;
+                    return (
+                      <button
+                        key={p.category}
+                        type="button"
+                        onClick={() => {
+                          setImage(p.url);
+                          setCategory(p.category);
+                        }}
+                        className={`group relative overflow-hidden rounded-xl border-2 text-left transition ${
+                          isSelected
+                            ? 'border-[#D4AF37] ring-2 ring-[#D4AF37]/30'
+                            : 'border-[#032B22]/10 opacity-85 hover:border-[#D4AF37]/60 hover:opacity-100 dark:border-white/15'
+                        }`}
+                      >
+                        <img
+                          src={p.url}
+                          alt={p.label}
+                          loading="lazy"
+                          className="h-20 w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                        />
+                        <div className="flex items-center justify-between gap-1 bg-white px-2.5 py-1.5 dark:bg-[#071410]">
+                          <span className="truncate text-[11px] font-semibold text-[#032B22] dark:text-white">
+                            {p.label}
+                          </span>
+                          {isSelected && (
+                            <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#D4AF37]" />
+                          )}
+                        </div>
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
             </div>
