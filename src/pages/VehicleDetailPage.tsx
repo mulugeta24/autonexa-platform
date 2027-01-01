@@ -3,12 +3,15 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import {
   ArrowLeft,
   BadgeCheck,
+  Building2,
   Calendar,
   CheckCircle2,
+  CreditCard,
   Heart,
   MapPin,
   Scale,
   ShieldCheck,
+  Smartphone,
   Truck,
 } from 'lucide-react';
 import { formatETB } from '../data/mockData';
@@ -36,6 +39,7 @@ export const VehicleDetailPage: React.FC = () => {
   const [downPct, setDownPct] = useState(30);
   const [months, setMonths] = useState(48);
   const [activeTab, setActiveTab] = useState<'order' | 'testdrive' | 'delivery'>('order');
+  const [receiptOrder, setReceiptOrder] = useState<PurchaseOrder | null>(null);
 
   // Forms state
   const [buyerName, setBuyerName] = useState(user?.name ?? '');
@@ -77,7 +81,7 @@ export const VehicleDetailPage: React.FC = () => {
   const handleOrder = (e: React.FormEvent) => {
     e.preventDefault();
     const isBankTransfer = paymentMethod === 'Bank Transfer';
-    createOrder({
+    const created = createOrder({
       vehicleId: vehicle.id,
       vehicleName: vehicle.name,
       vehicleImage: vehicle.image,
@@ -89,7 +93,7 @@ export const VehicleDetailPage: React.FC = () => {
       paymentMethod,
       paymentStatus: isBankTransfer ? 'Pending Verification' : 'Paid (Sandbox)',
     });
-    navigate('/dashboard');
+    setReceiptOrder(created);
   };
 
   const handleTestDrive = (e: React.FormEvent) => {
@@ -291,6 +295,61 @@ export const VehicleDetailPage: React.FC = () => {
                 </div>
 
                 {activeTab === 'order' && (
+                  receiptOrder ? (
+                    <div className="mt-5 space-y-4 rounded-2xl border border-[#10B981]/35 bg-[#10B981]/8 p-5">
+                      <div className="flex items-center gap-2 text-[#065F46] dark:text-[#10B981]">
+                        <CheckCircle2 className="h-5 w-5" />
+                        <h3 className="font-display text-base font-bold">
+                          {receiptOrder.paymentStatus === 'Paid (Sandbox)'
+                            ? 'Payment Successful!'
+                            : 'Order Submitted for Verification'}
+                        </h3>
+                      </div>
+                      <div className="space-y-1.5 rounded-xl bg-white p-3.5 text-xs dark:bg-[#071410]">
+                        <div className="flex justify-between">
+                          <span className="text-[#64748B]">Order ID</span>
+                          <span className="font-mono font-bold text-[#032B22] dark:text-[#F5C451]">{receiptOrder.id}</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-[#64748B]">Transaction Ref</span>
+                          <span className="font-mono font-semibold text-[#032B22] dark:text-white">{receiptOrder.transactionRef}</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-[#64748B]">Method</span>
+                          <span className="font-semibold text-[#032B22] dark:text-white">{receiptOrder.paymentMethod}</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-[#64748B]">Amount</span>
+                          <span className="font-display font-bold text-[#065F46] tabular-nums dark:text-[#F5C451]">
+                            {formatETB(receiptOrder.priceETB, lang)}
+                          </span>
+                        </div>
+                      </div>
+                      <div className="grid grid-cols-1 gap-2">
+                        <button
+                          type="button"
+                          onClick={() => setActiveTab('delivery')}
+                          className="w-full rounded-xl bg-[#032B22] py-2.5 text-xs font-bold text-[#F5C451] hover:bg-[#065F46]"
+                        >
+                          Next: Request Nationwide Delivery →
+                        </button>
+                        <div className="grid grid-cols-2 gap-2">
+                          <Link
+                            to="/customer"
+                            className="rounded-xl border border-[#032B22]/15 py-2 text-center text-xs font-semibold text-[#032B22] dark:border-white/20 dark:text-white"
+                          >
+                            My Orders
+                          </Link>
+                          <Link
+                            to="/"
+                            className="rounded-xl border border-[#032B22]/15 py-2 text-center text-xs font-semibold text-[#032B22] dark:border-white/20 dark:text-white"
+                          >
+                            Main Page
+                          </Link>
+                        </div>
+                      </div>
+                    </div>
+                  ) : (
                   <form onSubmit={handleOrder} className="mt-5 space-y-3">
                     {vehicle.listingStatus === 'Sold' ? (
                       <div className="rounded-2xl border border-[#D4AF37]/30 bg-[#032B22] p-4 text-center text-white">
@@ -310,6 +369,7 @@ export const VehicleDetailPage: React.FC = () => {
                           </div>
                           <p className="mt-1 text-[11px] text-[#64748B]">
                             Seller: <strong className="text-[#032B22] dark:text-white">{vehicle.dealerName}</strong>
+                            {vehicle.sellerPhone ? ` · ${vehicle.sellerPhone}` : ''}
                           </p>
                         </div>
                         <input
@@ -328,30 +388,65 @@ export const VehicleDetailPage: React.FC = () => {
                           placeholder="+251 9..."
                           className="h-11 w-full rounded-xl border border-[#032B22]/15 bg-[#FAFAF7] px-4 text-sm outline-none dark:border-white/15 dark:bg-[#071410] dark:text-white"
                         />
-                        <select
-                          value={paymentMethod}
-                          onChange={(e) => setPaymentMethod(e.target.value as PurchaseOrder['paymentMethod'])}
-                          className="h-11 w-full rounded-xl border border-[#032B22]/15 bg-[#FAFAF7] px-3 text-sm outline-none dark:border-white/15 dark:bg-[#071410] dark:text-white"
-                        >
-                          <option>Chapa (Sandbox)</option>
-                          <option>Telebirr (Sandbox)</option>
-                          <option>CBE Birr (Sandbox)</option>
-                          <option>Bank Transfer</option>
-                        </select>
+
+                        <div>
+                          <p className="mb-2 text-[11px] font-bold uppercase tracking-wider text-[#64748B]">
+                            Select Payment Method
+                          </p>
+                          <div className="grid grid-cols-2 gap-2">
+                            {(
+                              [
+                                { id: 'Chapa (Sandbox)', title: 'Chapa', sub: 'Instant Checkout', Icon: CreditCard },
+                                { id: 'Telebirr (Sandbox)', title: 'Telebirr', sub: 'Mobile Wallet', Icon: Smartphone },
+                                { id: 'CBE Birr (Sandbox)', title: 'CBE Birr', sub: 'CBE Wallet', Icon: Smartphone },
+                                { id: 'Bank Transfer', title: 'Bank Transfer', sub: 'CBE / Awash', Icon: Building2 },
+                              ] as {
+                                id: PurchaseOrder['paymentMethod'];
+                                title: string;
+                                sub: string;
+                                Icon: React.ElementType;
+                              }[]
+                            ).map(({ id, title, sub, Icon }) => {
+                              const selected = paymentMethod === id;
+                              return (
+                                <button
+                                  key={id}
+                                  type="button"
+                                  onClick={() => setPaymentMethod(id)}
+                                  className={`flex items-center gap-2 rounded-xl border p-2.5 text-left transition ${
+                                    selected
+                                      ? 'border-[#D4AF37] bg-[#032B22] text-white'
+                                      : 'border-[#032B22]/12 bg-[#FAFAF7] text-[#032B22] hover:border-[#D4AF37]/60 dark:border-white/12 dark:bg-[#071410] dark:text-white'
+                                  }`}
+                                >
+                                  <Icon className={`h-4 w-4 shrink-0 ${selected ? 'text-[#F5C451]' : 'text-[#065F46]'}`} />
+                                  <span className="min-w-0">
+                                    <span className="block truncate text-xs font-bold">{title}</span>
+                                    <span className={`block truncate text-[10px] ${selected ? 'text-white/70' : 'text-[#64748B]'}`}>
+                                      {sub}
+                                    </span>
+                                  </span>
+                                </button>
+                              );
+                            })}
+                          </div>
+                        </div>
+
                         <button
                           type="submit"
                           className="w-full rounded-xl bg-[#D4AF37] py-3.5 text-sm font-bold text-[#032B22] shadow-md transition hover:bg-[#F5C451]"
                         >
                           {paymentMethod === 'Bank Transfer'
-                            ? 'Submit Transfer Reference'
-                            : `Pay ${formatETB(vehicle.priceETB, lang)} (Sandbox)`}
+                            ? 'Submit Bank Transfer Order'
+                            : `Pay ${formatETB(vehicle.priceETB, lang)} via ${paymentMethod.replace(' (Sandbox)', '')}`}
                         </button>
                         <p className="text-center text-[11px] text-[#64748B]">
-                          Sandbox checkout · Receipt & order appear instantly in Dashboard & Super Admin.
+                          Sandbox checkout · Instant receipt, seller notification & Super Admin sync.
                         </p>
                       </>
                     )}
                   </form>
+                  )
                 )}
 
                 {activeTab === 'testdrive' && (

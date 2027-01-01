@@ -132,6 +132,29 @@ export const SellVehiclePage: React.FC = () => {
           <p className="mt-2 text-sm text-[#64748B]">
             Add your car photo, description, specs, and price — it displays immediately on the Main Page!
           </p>
+          <div className="mx-auto mt-5 grid max-w-3xl grid-cols-2 gap-2 sm:grid-cols-4">
+            {[
+              { n: '1', label: 'Seller Register / Login', active: Boolean(user) },
+              { n: '2', label: 'Add Car, Photo & Price', active: true },
+              { n: '3', label: 'Displays on Main Page', active: step === 6 },
+              { n: '4', label: 'Buyer Pays & Buys', active: false },
+            ].map((item) => (
+              <div
+                key={item.n}
+                className={`flex items-center gap-2 rounded-xl border px-3 py-2 text-left text-[11px] font-semibold ${
+                  item.active
+                    ? 'border-[#10B981]/40 bg-[#10B981]/10 text-[#065F46] dark:text-[#10B981]'
+                    : 'border-[#032B22]/10 bg-white text-[#64748B] dark:border-white/10 dark:bg-[#0A1C17] dark:text-white/60'
+                }`}
+              >
+                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#032B22] text-[10px] font-bold text-[#F5C451]">
+                  {item.n}
+                </span>
+                <span className="truncate">{item.label}</span>
+              </div>
+            ))}
+          </div>
+
           {!user && (
             <div className="mx-auto mt-4 inline-flex flex-wrap items-center justify-center gap-3 rounded-2xl border border-[#D4AF37]/30 bg-[#D4AF37]/10 px-5 py-2.5 text-xs">
               <span className="font-medium text-[#032B22] dark:text-[#FAFAF7]">
@@ -483,7 +506,7 @@ export const SellVehiclePage: React.FC = () => {
               </div>
               <p className="flex items-center gap-2 text-xs text-[#64748B]">
                 <CheckCircle2 className="h-4 w-4 text-[#10B981]" />
-                By submitting, this vehicle is added live to the Marketplace & Dashboard.
+                Publishing adds this car live to the <strong>Main Page</strong>, <strong>Marketplace</strong>, and <strong>Customer Portal</strong> so buyers can view & pay for it immediately.
               </p>
             </div>
           )}
@@ -508,13 +531,21 @@ export const SellVehiclePage: React.FC = () => {
               >
                 Next Step <ArrowRight className="h-4 w-4" />
               </button>
+            ) : !user ? (
+              <button
+                type="button"
+                onClick={() => setAuthModalMode('signup')}
+                className="inline-flex items-center gap-2 rounded-full bg-[#032B22] px-7 py-3 text-sm font-bold text-[#F5C451] shadow-md transition hover:bg-[#065F46]"
+              >
+                Register / Login as Seller to Publish
+              </button>
             ) : (
               <button
                 type="button"
                 onClick={handlePublish}
                 className="inline-flex items-center gap-2 rounded-full bg-[#D4AF37] px-7 py-3 text-sm font-bold text-[#032B22] shadow-md transition hover:bg-[#F5C451]"
               >
-                Publish Vehicle Live
+                Publish Vehicle to Main Page
               </button>
             )}
           </div>
